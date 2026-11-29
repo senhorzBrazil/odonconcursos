@@ -115,257 +115,101 @@ tr.hl td{background:rgba(238,42,123,.08)}
 #nav button{width:40px;height:40px;border-radius:10px;background:#18171d;border:1px solid var(--line);font:800 18px/1 var(--display)}
 #prog{position:fixed;left:0;bottom:0;height:3px;background:var(--pink);z-index:9;transition:width .3s}
 </style>
+
+<style>
+/* calendários */
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;flex:1;min-height:0}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.mc.hot{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
+.mc.quiet{opacity:.72}
+.mc h4{font:900 22px/1 var(--display);display:flex;justify-content:space-between;align-items:baseline}
+.mc h4 small{font:800 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-hi)}
+.it{display:grid;grid-template-columns:12px 1fr;gap:9px;align-items:start;font-size:15px;line-height:1.3;color:#d9d6df}
+.it i{width:12px;height:12px;border-radius:3px;margin-top:3px}
+.it.b i{background:var(--base)} .it.c i{background:var(--capt)} .it.l i{background:var(--pink)} .it.r i{background:var(--rev)}
+.it.l{color:#fff;font-weight:700}
+.calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:18px}
+.calhead h2{font-size:52px}
+.calhead .lead{font-size:20px;margin-top:10px;max-width:900px}
+.legend.sm{font-size:15px;gap:18px;flex-wrap:wrap;justify-content:flex-end;max-width:420px}
+/* unificado */
+.uni{display:grid;grid-template-columns:150px repeat(12,1fr);gap:8px;flex:1;min-height:0;align-content:start}
+.uni .h{font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;padding:6px 0}
+.uni .rl{font:800 18px/1.1 var(--display);display:flex;align-items:center}
+.uni .cell{border-radius:10px;padding:11px 9px;font:600 15px/1.25 var(--body);min-height:140px;display:flex;align-items:flex-start}
+.cell.b{background:rgba(31,138,109,.28);color:var(--base-ink)} .cell.c{background:rgba(51,70,224,.34);color:var(--capt-ink)}
+.cell.l{background:var(--pink);color:#fff} .cell.r{background:rgba(242,169,59,.3);color:#ffe0b0} .cell.q{background:var(--panel);color:var(--dim)}
+.uni .launch .cell{min-height:64px}
+</style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 
-<!-- 1 · capa -->
 <section class="slide cover">
   <div class="ring"></div><div class="ring r2"></div>
   <div class="top"><img class="logo" src="logo-odon.png" alt="OdonConcursos"></div>
   <div class="body" style="justify-content:flex-end;gap:22px">
-    <span class="eyebrow in">Apresentação à diretoria · dezembro 2026</span>
-    <h1 class="in" style="--d:1">Planejamento de<br>marketing <em>2027</em></h1>
-    <p class="lead in" style="--d:2">Concursos, residência e militar em um só calendário. Nove lançamentos, seis simulados e uma regra: <b>nenhum lançamento sem base e captação antes.</b></p>
+    <span class="eyebrow in">Apresentação à diretoria</span>
+    <h1 class="in" style="--d:1">Calendário de<br>marketing <em>2027</em></h1>
+    <p class="lead in" style="--d:2">Os três calendários, <b>concursos, residência e militar</b>, e no final os três juntos em um só.</p>
   </div>
   <span class="num">01</span>
 </section>
 
-<!-- 2 · resumo -->
 <section class="slide">
-  <div class="top"><span class="eyebrow">Em uma tela</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="top"><span class="eyebrow">A lógica dos três calendários</span><img class="logo" src="logo-odon.png" alt=""></div>
   <div class="body">
-    <h2 class="in">O que estamos propondo para <em>2027</em></h2>
-    <div class="grid g4 in" style="--d:1">
-      <div class="card"><span class="lab">Frentes</span><span class="big">3</span><p><b>Concursos</b>, <b>residência</b> e <b>militar</b> rodando juntos.</p></div>
-      <div class="card"><span class="lab">Lançamentos</span><span class="big">9</span><p>No máximo <b>7 semanas</b> entre um carrinho e outro. Fevereiro sem carrinho.</p></div>
-      <div class="card"><span class="lab">Simulados</span><span class="big">6</span><p>Cada um com <b>prova-alvo</b> e data, abrindo a venda da revisão.</p></div>
-      <div class="card"><span class="lab">Editais mapeados</span><span class="big">10</span><p>7 de residência e 3 militares, com a campanha de cada fase.</p></div>
+    <h2 class="in">Todo lançamento tem <em>três tempos</em></h2>
+    <div class="flow in" style="--d:1">
+      <div class="fstep fs-b"><span class="k">Antes</span><h3>1. Aumento de base</h3><p>Simulado, imersão, desafio, isca de edital ou gabarito ao vivo. Lead novo entrando.</p></div>
+      <span class="arrow">→</span>
+      <div class="fstep fs-c"><span class="k">Semanas antes</span><h3>2. Captação</h3><p>Lista VIP ou aulas do lançamento, grupo, aprovados e spoiler da oferta.</p></div>
+      <span class="arrow">→</span>
+      <div class="fstep fs-l"><span class="k">Carrinho</span><h3>3. Lançamento</h3><p>Oferta com prazo, SDR no WhatsApp, recuperação e downsell.</p></div>
     </div>
-    <div class="card hl in" style="--d:2"><p style="font-size:22px"><b>Regra do ano:</b> todo lançamento é antecedido por <b>aumento de base</b> (lead novo) e <b>captação</b> (lista do lançamento). Foi o que faltou em partes da Black 2026.</p></div>
+    <p class="lead in" style="--d:2">Nos calendários, cada mês mostra as três etapas com essas cores. Na residência e no militar, a <b>revisão</b> (amarelo) fecha o ciclo de cada edital.</p>
   </div>
   <span class="num">02</span>
 </section>
 
-<!-- 3 · aprendizados black 2026 -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Ponto de partida</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">O que a Black 2026 mostrou na <em>mídia paga</em></h2>
-    <p class="lead in" style="--d:1">Conta Odon no Meta, 21/out a 29/nov. Custo por lead do pixel.</p>
-    <div class="bars in" style="--d:2">
-      <div class="bar"><span>Imersão Odon (15–23/nov)</span><div class="t"><i style="width:36.7%;background:var(--base)"></i></div><b>R$ 4,95</b></div>
-      <div class="bar"><span>Lista de espera Black (21/out–5/nov)</span><div class="t"><i style="width:100%;background:var(--capt)"></i></div><b>R$ 13,50</b></div>
-    </div>
-    <div class="grid g3 in" style="--d:3">
-      <div class="card"><span class="lab">Captação mais barata</span><p>A <b>Imersão</b> trouxe 1.307 leads a R$ 4,95, quase <b>3× mais barata</b> que a lista de espera (1.011 leads).</p></div>
-      <div class="card hl"><span class="lab">Black week sem verba</span><p>De 23 a 26/nov a conta gastou <b>R$ 951 em 4 dias</b>. O plano previa pico de R$ 1.400 por dia.</p></div>
-      <div class="card"><span class="lab">Plano × realizado</span><p>Planejado <b>R$ 60 mil</b> em out+nov; realizado <b>R$ 46,6 mil</b>. Os eventos de outubro viraram lista de espera e live em 5/nov.</p></div>
-    </div>
-  </div>
-  <span class="foot">Fonte: Meta Ads, conta Odon Concursos. Vendas por fase ainda não cruzadas.</span>
+<section class="slide" data-cal="c">
+  <div class="top"><span class="eyebrow" style="color:var(--conc)">Calendário 1 de 3</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Concursos <em>públicos</em></h2><p class="lead">Perpétuo o ano todo, com sete lançamentos por cima e a Black dos Alunos em outubro.</p></div><div class="legend sm"></div></div>
+  <div class="cal in" style="--d:1"></div>
   <span class="num">03</span>
 </section>
 
-<!-- 4 · regra -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">A regra do ano</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">Todo lançamento tem <em>três tempos</em></h2>
-    <div class="flow in" style="--d:1">
-      <div class="fstep fs-b"><span class="k">D-45 a D-21</span><h3>1. Aumento de base</h3><p>Simulado, imersão, desafio, isca de edital ou gabarito ao vivo. Objetivo: lead novo entrando.</p></div>
-      <span class="arrow">→</span>
-      <div class="fstep fs-c"><span class="k">D-21 a D-1</span><h3>2. Captação</h3><p>Lista VIP ou aulas do lançamento, grupo, aprovados e spoiler da oferta.</p></div>
-      <span class="arrow">→</span>
-      <div class="fstep fs-l"><span class="k">D0 a D+10</span><h3>3. Lançamento</h3><p>Carrinho com VIP primeiro, SDR no WhatsApp, recuperação e downsell.</p></div>
-    </div>
-    <p class="lead in" style="--d:2">Depois do carrinho, <b>30 dias de onboarding</b> para ativar os alunos novos e reduzir reembolso. Na residência e no militar, o pré-edital é o aumento de base e a saída do edital é o lançamento.</p>
-  </div>
+<section class="slide" data-cal="r">
+  <div class="top"><span class="eyebrow" style="color:var(--resi)">Calendário 2 de 3</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Residência</h2><p class="lead">Lançamento em janeiro e um ciclo por edital: ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes.</p></div><div class="legend sm"></div></div>
+  <div class="cal in" style="--d:1"></div>
+  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span>
   <span class="num">04</span>
 </section>
 
-<!-- 5 · três frentes -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Três frentes</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">Cada frente tem um <em>ritmo próprio</em></h2>
-    <div class="grid g3 in" style="--d:1">
-      <div class="card"><span class="tag c">Concursos públicos</span><h3>Perpétuo + lançamentos</h3><p>Editais de prefeituras e estados saem o ano todo, sem data fixa. A venda é <b>perpétua</b> e os lançamentos dão os picos.</p><p><b>Lançamento:</b> janeiro.</p></div>
-      <div class="card"><span class="tag r">Residência</span><h3>Um ciclo por edital</h3><p>ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes. <b>Calendário fixo</b>, com editais de maio a novembro.</p><p><b>Lançamento:</b> fim de janeiro.</p></div>
-      <div class="card"><span class="tag m">Militar</span><h3>Pico no 1º semestre</h3><p>Marinha, CADAR e EsFCEx: editais de <b>janeiro a março</b>, provas de maio a julho. O 2º semestre monta a base de 2028.</p><p><b>Lançamento:</b> saída de cada edital.</p></div>
-    </div>
-  </div>
+<section class="slide" data-cal="m">
+  <div class="top"><span class="eyebrow" style="color:var(--mil)">Calendário 3 de 3</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Militar</h2><p class="lead">Marinha, CADAR e EsFCEx: editais de janeiro a março, provas de maio a julho e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"></div></div>
+  <div class="cal in" style="--d:1"></div>
   <span class="num">05</span>
 </section>
 
-<!-- 6 · o ano em uma tela -->
 <section class="slide">
-  <div class="top"><span class="eyebrow">O ano em uma tela</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body" style="gap:20px">
-    <h2 class="in" style="font-size:50px">Base, captação e lançamento nas <em>três frentes</em></h2>
-    <div class="tl in" style="--d:1" id="raias"></div>
-    <div class="legend in" style="--d:2"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Captação</span><span><i style="background:var(--pink)"></i>Lançamento ou edital</span><span><i style="background:var(--rev)"></i>Revisão</span></div>
-  </div>
+  <div class="top"><span class="eyebrow">Os três juntos</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in" style="margin-bottom:14px"><div><h2>Calendário <em>unificado</em> 2027</h2></div><div class="legend sm"></div></div>
+  <div class="uni in" style="--d:1" id="uni"></div>
   <span class="num">06</span>
 </section>
 
-<!-- 7 · nove lançamentos -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Lançamentos</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body" style="gap:18px">
-    <h2 class="in" style="font-size:50px">Nove carrinhos, cada um com <em>base antes</em></h2>
-    <div class="tbl tight in" style="--d:1"><table>
-      <thead><tr><th>Carrinho</th><th>Lançamento</th><th>Frente</th><th>Aumento de base</th><th>Captação</th></tr></thead>
-      <tbody>
-        <tr><td class="n">11–17/jan</td><td><b>Começo de ano</b></td><td>Concursos</td><td>Conteúdo “concursos 2027” (dez)</td><td>Lista e aulas 26/dez–10/jan</td></tr>
-        <tr><td class="n">22–28/jan</td><td><b>Residência</b></td><td>Residência</td><td>Gabaritos SES-DF, RM2, Unimontes</td><td>Captação e aulas 4–21/jan</td></tr>
-        <tr><td class="n">10–17/mar</td><td><b>Mês do Consumidor</b></td><td>Todas</td><td>Iscas de edital, edital CADAR</td><td>Lista VIP 15/fev–9/mar</td></tr>
-        <tr><td class="n">15–20/abr</td><td><b>Imersão Odon #1</b></td><td>Concursos</td><td>Remarketing do Consumidor</td><td>Inscrições e aulas 29/mar–15/abr</td></tr>
-        <tr><td class="n">10–17/jun</td><td><b>Aniversário Odon</b></td><td>Todas</td><td>Simulado 22/mai, edital USP</td><td>Lista e evento 24/mai–9/jun</td></tr>
-        <tr><td class="n">26–31/jul</td><td><b>2º semestre</b></td><td>Concursos</td><td>Inscrições do desafio</td><td>Desafio 21 dias 5–25/jul</td></tr>
-        <tr><td class="n">15–20/set</td><td><b>Imersão Odon #2</b></td><td>Concursos</td><td>Iscas do 2º semestre</td><td>Inscrições e aulas 30/ago–15/set</td></tr>
-        <tr class="hl"><td class="n">19–25/out</td><td><b>Black dos Alunos</b></td><td>Base de alunos</td><td>Ativação da base 21/set–10/out</td><td>Aviso exclusivo 11–18/out</td></tr>
-        <tr class="hl"><td class="n">23–30/nov</td><td><b>Black Friday</b></td><td>Todas</td><td>Imersão #2, gabaritos, Dia do Dentista</td><td>Lista VIP 26/out–21/nov</td></tr>
-      </tbody>
-    </table></div>
-  </div>
-  <span class="num">07</span>
-</section>
-
-<!-- 8 · ritmo -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Ritmo</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">Fevereiro enxuto e <em>abril a novembro</em> coberto</h2>
-    <div class="tl in" style="--d:1" id="ritmo"></div>
-    <div class="grid g3 in" style="--d:2">
-      <div class="card"><span class="lab">Fevereiro</span><p>Historicamente o mês mais fraco, com Carnaval. <b>Sem carrinho</b>: só o edital do CADAR, ativação dos alunos de janeiro e a lista do Consumidor.</p></div>
-      <div class="card"><span class="lab">Abril a novembro</span><p>Entram as <b>duas imersões</b> como lançamento e o <b>lançamento de 2º semestre</b> em julho, depois do desafio.</p></div>
-      <div class="card"><span class="lab">Outubro</span><p><b>Black dos Alunos</b>: oferta só para a base, fechando no Dia do Dentista (25/out). A Black de novembro fica para quem ainda não é aluno.</p></div>
-    </div>
-  </div>
-  <span class="num">08</span>
-</section>
-
-<!-- 9 · concursos -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Concursos públicos</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">Um motor <em>perpétuo</em> o ano inteiro</h2>
-    <div class="grid g4 in" style="--d:1">
-      <div class="card"><span class="lab">Edital publicado</span><p>Saiu edital de odonto: <b>em até 72h</b> no ar com LP, capa, criativos e oferta do preparatório.</p></div>
-      <div class="card"><span class="lab">Isca sempre ativa</span><p>Uma captação rodando o ano todo para a base <b>nunca parar de crescer</b>.</p></div>
-      <div class="card"><span class="lab">SDR no WhatsApp</span><p>Atende todo lead novo e prioriza quem participou de evento no mês.</p></div>
-      <div class="card"><span class="lab">Ofertas perpétuas</span><p>Concurseiro PRO, preparatório por concurso, OdonQuestões e Mentoria OdonClass.</p></div>
-    </div>
-    <p class="lead in" style="--d:2">Por cima do perpétuo: <b>7 lançamentos</b> (começo de ano, Consumidor, duas imersões, aniversário, 2º semestre e Black), mais a Black dos Alunos.</p>
-  </div>
-  <span class="num">09</span>
-</section>
-
-<!-- 10 · residência -->
-<section class="slide">
-  <div class="top"><span class="eyebrow blue">Residência</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body" style="gap:18px">
-    <h2 class="in" style="font-size:50px">Sete editais, <em>um ciclo</em> para cada</h2>
-    <div class="tbl tight in" style="--d:1"><table>
-      <thead><tr><th>Edital</th><th>Base (pré-edital)</th><th>Saída de edital</th><th>Revisão e simulado</th><th>Prova</th></tr></thead>
-      <tbody>
-        <tr class="hl"><td><b>ENARE</b></td><td>jan–mai</td><td><b>jun</b>, dentro do aniversário</td><td>jul–set · simulado 14/ago</td><td>set</td></tr>
-        <tr><td><b>USP</b></td><td>jan–abr</td><td><b>mai</b></td><td>ago–set · simulado 14/ago</td><td>set</td></tr>
-        <tr><td><b>UEL</b></td><td>jan–jul</td><td><b>ago</b></td><td>out · simulado 25/set</td><td>out</td></tr>
-        <tr><td><b>SES-PE</b></td><td>jan–ago</td><td><b>set–out</b></td><td>nov–dez · simulado 6/nov</td><td>dez</td></tr>
-        <tr><td><b>SES-DF</b></td><td>fev–set</td><td><b>out</b></td><td>out–dez · simulado 6/nov</td><td>dez</td></tr>
-        <tr><td><b>RM2</b></td><td>ago–nov</td><td><b>set–out</b></td><td>dez a fev</td><td>jan–fev</td></tr>
-        <tr><td><b>Unimontes</b></td><td>ago–nov</td><td><b>nov</b></td><td>jan</td><td>jan</td></tr>
-      </tbody>
-    </table></div>
-    <p class="lead in" style="--d:2;font-size:21px">A prova de cada edital vira a <b>base do próximo ciclo</b>: o gabarito ao vivo do ENARE em setembro alimenta a Black de novembro (ENARE 2028).</p>
-  </div>
-  <span class="foot">Calendário de editais do CEO. Um ou outro edital de residência ainda pode mudar.</span>
-  <span class="num">10</span>
-</section>
-
-<!-- 11 · militar -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Militar</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">Três editais entre <em>janeiro e março</em></h2>
-    <div class="grid g3 in" style="--d:1">
-      <div class="card"><span class="tag m">Marinha</span><p><b>Base:</b> out–dez de 2026<br><b>Edital:</b> janeiro<br><b>Simulado:</b> 24/abr<br><b>Prova:</b> mai–jun</p></div>
-      <div class="card"><span class="tag m">Aeronáutica · CADAR</span><p><b>Base:</b> janeiro<br><b>Edital:</b> fevereiro<br><b>Simulado:</b> 24/abr<br><b>Prova:</b> mai–jun</p></div>
-      <div class="card"><span class="tag m">Exército · EsFCEx</span><p><b>Base:</b> jan–fev<br><b>Edital:</b> março<br><b>Simulado:</b> 19/jun<br><b>Prova:</b> julho</p></div>
-    </div>
-    <div class="card hl in" style="--d:2"><p style="font-size:22px">De <b>agosto a dezembro</b> a frente militar trabalha só a base para os editais de 2028: lista de espera, provas de 2027 comentadas, Black dos Alunos e Black. <b>A lista da Marinha precisa estar rodando ainda em dezembro de 2026.</b></p></div>
-  </div>
-  <span class="num">11</span>
-</section>
-
-<!-- 12 · simulados -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Simulados</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body" style="gap:18px">
-    <h2 class="in" style="font-size:50px">Seis simulados, cada um com <em>prova-alvo</em></h2>
-    <div class="tbl tight in" style="--d:1"><table>
-      <thead><tr><th>Data</th><th>Simulado</th><th>Prova-alvo</th><th>Vende depois</th></tr></thead>
-      <tbody>
-        <tr><td class="n">sáb 24/abr</td><td><b>Marinha + CADAR</b></td><td>Provas em maio e junho</td><td>Revisão final Marinha e CADAR</td></tr>
-        <tr><td class="n">sáb 22/mai</td><td><b>Concursos Públicos</b></td><td>Editais abertos de prefeituras e estados</td><td>Aniversário Odon</td></tr>
-        <tr><td class="n">sáb 19/jun</td><td><b>EsFCEx</b></td><td>Prova em julho</td><td>Revisão final EsFCEx</td></tr>
-        <tr class="hl"><td class="n">sáb 14/ago</td><td><b>ENARE + USP</b></td><td>Provas em setembro</td><td>Revisão ENARE e USP</td></tr>
-        <tr><td class="n">sáb 25/set</td><td><b>UEL</b></td><td>Prova em outubro</td><td>Revisão UEL</td></tr>
-        <tr><td class="n">sáb 6/nov</td><td><b>SES-PE + SES-DF</b></td><td>Provas em dezembro</td><td>Revisão SES e Black</td></tr>
-      </tbody>
-    </table></div>
-    <p class="lead in" style="--d:2">Formato padrão: questões no estilo da banca, tempo real de prova, ranking por concurso, correção ao vivo na segunda-feira e <b>oferta de revisão por 72h</b>.</p>
-  </div>
-  <span class="num">12</span>
-</section>
-
-<!-- 13 · black 2027 -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Black 2027</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">Duas Blacks e a verba <em>guardada</em> para a semana certa</h2>
-    <div class="grid g2 in" style="--d:1">
-      <div class="card"><span class="tag all">Outubro · base de alunos</span><h3>Black dos Alunos · 19–25/out</h3><p>Renovação, upgrade para vitalício e venda de <b>residência e militar</b> para quem já é aluno de concursos. Fecha no Dia do Dentista.</p></div>
-      <div class="card hl"><span class="tag all">Novembro · não alunos</span><h3>Black Friday · 23–30/nov</h3><p>Lista VIP desde 26/out, esquenta de 15 a 21/nov e <b>verba concentrada na black week</b>. Black Friday cai em sexta, 26/nov.</p></div>
-    </div>
-    <div class="grid g3 in" style="--d:2">
-      <div class="card"><span class="lab">Lição 1</span><p>A <b>Imersão</b> é a melhor captação: a Imersão #2 de setembro vira a base da Black.</p></div>
-      <div class="card"><span class="lab">Lição 2</span><p><b>Não esvaziar a black week</b>: reservar a maior diária do ano para 23 a 30/nov.</p></div>
-      <div class="card"><span class="lab">Lição 3</span><p>Definir as datas dos eventos <b>antes</b> de subir a mídia, para o plano não mudar no meio.</p></div>
-    </div>
-  </div>
-  <span class="num">13</span>
-</section>
-
-<!-- 14 · decisões -->
-<section class="slide">
-  <div class="top"><span class="eyebrow">Para a diretoria</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body">
-    <h2 class="in">O que precisamos <em>decidir agora</em></h2>
-    <div class="grid g2 in" style="--d:1">
-      <div class="card"><span class="lab">1 · Aprovação</span><p><b>Aprovar o calendário</b>: nove lançamentos, fevereiro sem carrinho e Black dos Alunos em outubro.</p></div>
-      <div class="card"><span class="lab">2 · Verba</span><p>Definir a <b>verba de mídia de 2027 por frente</b> e por mês, com reserva para as janelas de carrinho.</p></div>
-      <div class="card"><span class="lab">3 · Produtos</span><p>Ofertas de <b>residência e militar</b> prontas até o início de janeiro (preço, checkout, página).</p></div>
-      <div class="card"><span class="lab">4 · Equipe</span><p>Reforço de SDR e criação para <b>janeiro a março</b>: dois lançamentos, três editais militares e o Consumidor.</p></div>
-    </div>
-    <div class="card hl in" style="--d:2"><p style="font-size:22px"><b>Prazo:</b> a captação do lançamento de concursos começa em <b>26/dez/2026</b> e a de residência em <b>4/jan/2027</b>.</p></div>
-  </div>
-  <span class="num">14</span>
-</section>
-
-<!-- 15 · fim -->
 <section class="slide cover">
   <div class="ring"></div><div class="ring r2"></div>
   <div class="top"><img class="logo" src="logo-odon.png" alt="OdonConcursos"></div>
   <div class="body" style="justify-content:flex-end;gap:22px">
     <span class="eyebrow in">Calendário completo</span>
     <h1 class="in" style="--d:1;font-size:88px">Bora para <em>2027</em></h1>
-    <p class="lead in" style="--d:2">O calendário detalhado, com as visões por frente e o painel mês a mês, está em<br><b>mkt.odonconcursospage.com/lp/interno/calendario-2027</b></p>
+    <p class="lead in" style="--d:2">Detalhe por frente e mês a mês em<br><b>mkt.odonconcursospage.com/lp/interno/calendario-2027</b></p>
   </div>
-  <span class="num">15</span>
+  <span class="num">07</span>
 </section>
 
 </div></div>
@@ -374,20 +218,74 @@ tr.hl td{background:rgba(238,42,123,.08)}
 
 <script>
 (function(){
-  /* raias do ano (quinzenas 0–24) */
-  var MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
-  var L={
-    "Concursos":["var(--conc)",[[0,1,"c","Aulas"],[1,2,"l","Lanç."],[2,3,"b","Isca"],[3,4,"c","VIP"],[4,5,"l","Consum."],[5,6,"b","Base"],[6,7,"c","Imersão"],[7,8,"l","Lanç."],[8,10,"b","Simulado 22/5"],[10,11,"c","Lista"],[11,12,"l","Aniv."],[12,13,"b","Inscr."],[13,14.5,"c","Desafio"],[14.5,15,"l",""],[15,16,"b","Iscas"],[16,17,"c","Imersão"],[17,18,"l","Lanç."],[18,19,"b","Alunos"],[19,20,"l","Black alunos"],[20,21.5,"c","VIP Black"],[21.5,22.5,"l","Black"],[22.5,24,"b","Base 2028"]]],
-    "Residência":["var(--resi)",[[0,1,"c","Capt."],[1,2,"l","Lanç."],[2,4,"b","Base"],[4,5,"l","Consum."],[5,8,"b","Pré-edital ENARE e USP"],[8,9,"l","USP"],[9,10,"b",""],[10,11,"l","ENARE"],[11,12,"l","Aniv."],[12,14,"r","Revisão ENARE"],[14,15,"l","UEL"],[15,16,"r","Rev."],[16,17,"l","SES-PE RM2"],[17,18,"r","Rev."],[18,19,"l","SES-DF"],[19,20,"r","Rev."],[20,21,"l","Unim."],[21.5,22.5,"l","Black"],[22.5,24,"r","Rev. SES"]]],
-    "Militar":["var(--mil)",[[0,2,"l","Edital Marinha"],[2,4,"l","Edital CADAR"],[4,6,"l","Edital EsFCEx"],[6,8,"c","Simulado 24/4"],[8,12,"r","Revisão Marinha e CADAR"],[12,14,"r","Revisão EsFCEx"],[14,19,"b","Base para os editais de 2028"],[19,20,"l","Black alunos"],[20,21.5,"b","Base"],[21.5,22.5,"l","Black"],[22.5,24,"b","Lista 2028"]]]
+  var MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  /* cada mês: [tag, itens[[tipo,texto]]]; tipo b=base c=captação l=lançamento/edital r=revisão */
+  var CAL={
+    c:[
+      ["lançamento",[["b","Conteúdo “concursos 2027” (desde dez)"],["c","Lista e aulas 26/dez–10/jan"],["l","Lançamento 11–17/jan"]]],
+      ["sem carrinho",[["b","Isca de edital com verba baixa"],["c","Lista VIP do Consumidor a partir de 15/fev"],["r","Ativação dos alunos de janeiro"]]],
+      ["lançamento",[["b","Remarketing de quem não comprou"],["c","Grupo VIP 1–9/mar"],["l","Mês do Consumidor 10–17/mar"]]],
+      ["lançamento",[["b","Inscrições 29/mar–12/abr"],["c","Imersão Odon 13–15/abr"],["l","Carrinho da imersão 15–20/abr"]]],
+      ["",[["b","Simulado Concursos sáb 22/mai"],["c","Lista do aniversário a partir de 24/mai"],["r","Perpétuo · Mentoria turma 1"]]],
+      ["lançamento",[["b","Campanha de marca do aniversário"],["c","Evento 7–9/jun"],["l","Aniversário Odon 10–17/jun"]]],
+      ["lançamento",[["b","Inscrições do desafio até 4/jul"],["c","Desafio 21 dias 5–25/jul"],["l","Lançamento 2º semestre 26–31/jul"]]],
+      ["",[["b","Iscas dos editais do 2º semestre"],["c","Webinar de cronograma"],["r","Perpétuo · Mentoria turma 2"]]],
+      ["lançamento",[["b","Inscrições 30/ago–12/set"],["c","Imersão Odon 13–15/set"],["l","Carrinho da imersão 15–20/set"]]],
+      ["black alunos",[["b","Ativação da base 21/set–10/out"],["c","Aviso exclusivo aos alunos 11–18/out"],["l","Black dos Alunos 19–25/out"]]],
+      ["black",[["b","Imersão #2 e Dia do Dentista"],["c","Lista VIP 26/out–21/nov · esquenta 15–21"],["l","Black Friday 23–30/nov"]]],
+      ["",[["b","Conteúdo “concursos 2028”"],["c","Lista de jan/2028 a partir de 26/dez"],["r","Onboarding da Black"]]]
+    ],
+    r:[
+      ["lançamento",[["b","Gabaritos SES-DF, RM2 e Unimontes"],["c","Captação 4–17 · aulas 18–21/jan"],["l","Lançamento de residência 22–28/jan"]]],
+      ["sem carrinho",[["b","Gabarito RM2 · provas antigas comentadas"],["c","Lista VIP do Consumidor"],["r","Ativação dos alunos de janeiro"]]],
+      ["lançamento",[["b","Iscas ENARE e USP"],["c","Grupo VIP"],["l","Mês do Consumidor 10–17/mar"]]],
+      ["",[["b","Lista de aviso dos editais USP e ENARE"],["c","Aulão “como é a prova da USP”"],["r","Preparatório pré-edital"]]],
+      ["edital",[["b","Captação ENARE"],["c","Live “edital da USP comentado”"],["l","Saída do edital USP"]]],
+      ["edital",[["b","Campanha de marca do aniversário"],["c","Live “edital do ENARE”"],["l","Edital ENARE + Aniversário 10–17/jun"]]],
+      ["",[["b","Captação UEL, SES-PE e SES-DF"],["c","Aulões de revisão ENARE"],["r","Revisão ENARE"]]],
+      ["edital",[["b","Captação SES, RM2 e Unimontes"],["c","Simulado ENARE + USP sáb 14/ago"],["l","Saída do edital UEL"],["r","Revisão ENARE e USP"]]],
+      ["edital",[["b","Gabarito ENARE e USP (base 2028)"],["c","Simulado UEL sáb 25/set"],["l","Editais SES-PE e RM2"]]],
+      ["edital",[["b","Gabarito UEL"],["c","Live “edital SES-DF”"],["l","Saída do edital SES-DF"],["r","Revisão UEL e SES-DF"]]],
+      ["black",[["b","Simulado SES-PE + SES-DF sáb 6/nov"],["c","Esquenta da Black"],["l","Black: ENARE 2028 · edital Unimontes"]]],
+      ["",[["b","Gabarito SES-PE e SES-DF"],["c","Captação do lançamento de 2028"],["r","Revisão RM2"]]]
+    ],
+    m:[
+      ["edital",[["b","Lista de aviso montada em dezembro"],["c","Live “edital da Marinha”"],["l","Saída do edital Marinha"]]],
+      ["edital",[["b","Captação CADAR e Exército"],["c","Live “edital do CADAR”"],["l","Saída do edital CADAR"]]],
+      ["edital",[["b","Lista VIP do Consumidor"],["c","Live “edital do EsFCEx”"],["l","Edital EsFCEx + Consumidor 10–17/mar"]]],
+      ["",[["b","Inscrições do simulado"],["c","Simulado Marinha + CADAR sáb 24/abr"],["r","Revisão Marinha e CADAR"]]],
+      ["prova",[["b","Gabarito Marinha e CADAR"],["c","Aulões de revisão"],["r","Revisão final"]]],
+      ["",[["b","Inscrições do simulado EsFCEx"],["c","Simulado EsFCEx sáb 19/jun"],["l","Aniversário Odon 10–17/jun"],["r","Revisão EsFCEx"]]],
+      ["prova",[["b","Gabarito EsFCEx"],["r","Revisão final EsFCEx"]]],
+      ["base 2028",[["b","Lista de espera 2028 com provas de 2027 comentadas"],["c","Nutrição da lista"]]],
+      ["base 2028",[["b","Lista de espera 2028"],["c","Aulão “como foram as provas de 2027”"]]],
+      ["black alunos",[["b","Lista de espera 2028"],["c","Aviso exclusivo à base"],["l","Black dos Alunos: militar para alunos"]]],
+      ["black",[["b","Lista VIP da Black"],["c","Esquenta 15–21/nov"],["l","Black: ciclo militar 2028"]]],
+      ["",[["b","Lista de aviso do edital Marinha 2028"],["c","Onboarding da Black"]]]
+    ]
   };
-  function sg(a){return a.map(function(s){return '<div class="sg '+s[2]+'" style="left:'+(s[0]/24*100)+'%;width:'+((s[1]-s[0])/24*100)+'%">'+s[3]+'</div>'}).join("")}
-  var months='<div class="tl-row"><span></span><div class="tl-m">'+MES.map(function(m){return "<span>"+m+"</span>"}).join("")+"</div></div>";
-  document.getElementById("raias").innerHTML=months+Object.keys(L).map(function(k){return '<div class="tl-row"><span class="tl-lab" style="color:'+L[k][0]+'">'+k+'</span><div class="trk">'+sg(L[k][1])+"</div></div>"}).join("");
-  var carts=[[1,2,"Jan ×2"],[4,5,"Mar"],[7,8,"Abr"],[11,12,"Jun"],[14.5,15,"Jul"],[17,18,"Set"],[19,20,"Out"],[21.5,22.5,"Nov"]];
-  document.getElementById("ritmo").innerHTML=months+'<div class="tl-row"><span class="tl-lab">Carrinhos</span><div class="trk sm">'+sg(carts.map(function(c){return [c[0],c[1],"l",c[2]]}))+'<div class="sg" style="left:'+(2/24*100)+'%;width:'+(2/24*100)+'%;background:transparent;border:1.5px dashed var(--dim);color:var(--mute)">fev sem carrinho</div></div></div>';
+  var QUIET={c:[1],r:[1],m:[7,8]};
+  var LEG='<span><i style="background:var(--base)"></i>Base</span><span><i style="background:var(--capt)"></i>Captação</span><span><i style="background:var(--pink)"></i>Lançamento ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span>';
+  document.querySelectorAll(".legend.sm").forEach(function(l){l.innerHTML=LEG});
+  document.querySelectorAll("[data-cal]").forEach(function(sl){
+    var k=sl.getAttribute("data-cal");
+    sl.querySelector(".cal").innerHTML=CAL[k].map(function(m,i){
+      var hot=m[1].some(function(x){return x[0]==="l"});
+      return '<div class="mc'+(hot?" hot":"")+(QUIET[k].indexOf(i)>-1?" quiet":"")+'"><h4>'+MES[i]+(m[0]?"<small>"+m[0]+"</small>":"")+"</h4>"+m[1].map(function(x){return '<div class="it '+x[0]+'"><i></i><span>'+x[1]+"</span></div>"}).join("")+"</div>";
+    }).join("");
+  });
+  /* unificado */
+  var U={
+    "Lançamentos":[["l","Concursos 11–17 · Residência 22–28"],["q","—"],["l","Consumidor 10–17"],["l","Imersão #1 15–20"],["q","—"],["l","Aniversário 10–17"],["l","2º semestre 26–31"],["q","—"],["l","Imersão #2 15–20"],["l","Black alunos 19–25"],["l","Black 23–30"],["q","—"]],
+    "Concursos":[["l","Lançamento 11–17"],["c","Lista VIP · sem carrinho"],["l","Consumidor"],["l","Imersão #1"],["b","Simulado 22/5"],["l","Aniversário"],["c","Desafio → lançamento"],["b","Iscas · Mentoria"],["l","Imersão #2"],["l","Black alunos"],["l","Black"],["b","Lista 2028"]],
+    "Residência":[["l","Lançamento 22–28"],["b","Base · gabarito RM2"],["l","Consumidor"],["b","Pré-edital USP e ENARE"],["l","Edital USP"],["l","Edital ENARE + aniv."],["r","Revisão ENARE"],["l","Edital UEL · simulado 14/8"],["l","SES-PE e RM2 · simulado 25/9"],["l","Edital SES-DF"],["l","Black · Unimontes · simulado 6/11"],["r","Provas SES"]],
+    "Militar":[["l","Edital Marinha"],["l","Edital CADAR"],["l","Edital EsFCEx + Consumidor"],["c","Simulado 24/4"],["r","Provas Marinha e CADAR"],["c","Simulado EsFCEx · aniv."],["r","Prova EsFCEx"],["b","Base 2028"],["b","Base 2028"],["l","Black alunos"],["l","Black"],["b","Lista Marinha 2028"]]
+  };
+  var COR={"Lançamentos":"var(--pink-hi)","Concursos":"var(--conc)","Residência":"var(--resi)","Militar":"var(--mil)"};
+  var h='<span></span>'+MES.map(function(m){return '<span class="h">'+m+"</span>"}).join("");
+  Object.keys(U).forEach(function(k){h+='<span class="rl" style="color:'+COR[k]+'">'+k+"</span>"+U[k].map(function(c){return '<div class="cell '+c[0]+'"'+(k==="Lançamentos"?' style="min-height:96px"':"")+">"+c[1]+"</div>"}).join("")});
+  document.getElementById("uni").innerHTML=h;
 
-  /* navegação */
   var S=[].slice.call(document.querySelectorAll(".slide")),cur=0,st=document.getElementById("stage");
   function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform="translate("+((innerWidth-1600*k)/2)+"px,"+((innerHeight-900*k)/2)+"px) scale("+k+")"}
   function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,j){s.classList.toggle("active",j===cur)});document.getElementById("prog").style.width=((cur+1)/S.length*100)+"%";if(location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1))}
