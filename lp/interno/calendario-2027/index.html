@@ -65,6 +65,42 @@ section{display:flex;flex-direction:column;gap:18px}
 .tab:focus-visible{outline:2px solid var(--pink-soft);outline-offset:2px}
 .tab[aria-selected="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
 .tab[aria-selected="true"] .dot{background:#fff!important}
+.tab.mtab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabs-lab{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:center;min-width:64px}
+
+/* visualizações */
+.viz{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.viz-scroll{overflow-x:auto}
+.tl{min-width:860px;display:flex;flex-direction:column;gap:8px}
+.tl-row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center}
+.tl-lab{font-weight:700;font-size:.9rem}
+.tl-months{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--mono);font-size:.7rem;color:var(--muted);text-transform:uppercase}
+.tl-months span{border-left:1px solid var(--line);padding-left:4px}
+.tl-trk{position:relative;height:34px;background:var(--panel2);border-radius:6px;background-image:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px),var(--line) calc(100%/12))}
+.tl-trk.thin{height:24px}
+.tl.wide{min-width:1240px}
+.tl.wide .tl-trk{height:48px}
+.tl.wide .sg{white-space:normal;text-overflow:clip;font-size:.68rem;padding:0 5px;overflow-wrap:anywhere}
+.sg{position:absolute;top:3px;bottom:3px;border-radius:4px;font-size:.7rem;font-weight:700;line-height:1.2;padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:center}
+.sg.b{background:var(--base);color:var(--base-ink)} .sg.c{background:var(--capt);color:var(--capt-ink)} .sg.l{background:var(--pink);color:#fff} .sg.r{background:var(--rev);color:var(--rev-ink)}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wm{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.wm.hot{border-color:var(--pink)}
+.wm h3{font-size:1.05rem}
+.wi{font-size:.84rem;border-left:3px solid;padding-left:8px;line-height:1.35}
+.wi.c{border-color:var(--conc)} .wi.r{border-color:var(--resi)} .wi.m{border-color:var(--mil)}
+.mpick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.mpick button{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font:600 .82rem var(--body);padding:6px 11px;border-radius:8px;cursor:pointer}
+.mpick button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.mpick button.hot:not([aria-pressed="true"]){border-color:var(--pink);color:var(--pink-soft)}
+.pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pc h3{border-left:4px solid;padding-left:10px}
+.pc .st{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.pc .sv{padding:7px 10px;border-radius:6px;font-size:.9rem;font-weight:500}
+.sv.b{background:var(--base);color:var(--base-ink)} .sv.c{background:var(--capt);color:var(--capt-ink)} .sv.l{background:var(--pink);color:#fff}
+@media (max-width:900px){.wall{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.wall{grid-template-columns:1fr}}
 
 /* chips */
 .chip{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
@@ -144,8 +180,16 @@ footer img{height:22px;width:auto;opacity:.7}
 </header>
 
 <nav class="tabs-bar" aria-label="Visões do calendário">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-geral" data-v="geral" aria-selected="true"><i class="dot" style="background:var(--pink-soft)"></i>Visão geral</button>
+  <div class="tabs" aria-label="Modelo de visualização">
+    <span class="tabs-lab">Ver como</span>
+    <button class="tab mtab" data-m="raias" aria-pressed="true">Raias</button>
+    <button class="tab mtab" data-m="trilha" aria-pressed="false">Trilha dos lançamentos</button>
+    <button class="tab mtab" data-m="parede" aria-pressed="false">Calendário de parede</button>
+    <button class="tab mtab" data-m="painel" aria-pressed="false">Painel do mês</button>
+  </div>
+  <div class="tabs" role="tablist" style="padding-top:0">
+    <span class="tabs-lab">Frente</span>
+    <button class="tab" role="tab" id="tab-geral" data-v="geral" aria-selected="true"><i class="dot" style="background:var(--pink-soft)"></i>Todas</button>
     <button class="tab" role="tab" id="tab-concursos" data-v="concursos" aria-selected="false"><i class="dot" style="background:var(--conc)"></i>Concursos · perpétuo</button>
     <button class="tab" role="tab" id="tab-residencia" data-v="residencia" aria-selected="false"><i class="dot" style="background:var(--resi)"></i>Residência</button>
     <button class="tab" role="tab" id="tab-militar" data-v="militar" aria-selected="false"><i class="dot" style="background:var(--mil)"></i>Militar</button>
@@ -153,6 +197,16 @@ footer img{height:22px;width:auto;opacity:.7}
 </nav>
 
 <main class="wrap">
+
+<section id="visual" style="margin-bottom:56px">
+  <div class="sec-head">
+    <span class="eyebrow" id="viz-eyebrow">Visão do ano · todas as frentes</span>
+    <h2 id="viz-title">Raias por frente</h2>
+    <p class="lede" id="viz-desc"></p>
+  </div>
+  <div class="legend" id="viz-legend"></div>
+  <div class="viz" id="viz"></div>
+</section>
 
 <!-- ============ GERAL ============ -->
 <div class="view" id="v-geral" role="tabpanel" aria-labelledby="tab-geral">
@@ -380,14 +434,106 @@ footer img{height:22px;width:auto;opacity:.7}
 (function(){
   /* abas */
   var views=["geral","concursos","residencia","militar"];
+  var FRONT="geral", MODEL="raias";
+  try{var sm=localStorage.getItem("odon-cal-modelo");if(sm)MODEL=sm}catch(e){}
   function show(v){
     if(views.indexOf(v)<0)v="geral";
+    FRONT=v;
     views.forEach(function(x){
       document.getElementById("v-"+x).hidden=(x!==v);
       document.getElementById("tab-"+x).setAttribute("aria-selected",x===v?"true":"false");
     });
+    renderViz();
   }
-  document.querySelectorAll(".tab").forEach(function(b){
+  document.querySelectorAll(".mtab").forEach(function(b){
+    b.addEventListener("click",function(){
+      MODEL=b.getAttribute("data-m");
+      try{localStorage.setItem("odon-cal-modelo",MODEL)}catch(e){}
+      renderViz();
+    });
+  });
+
+  /* ---------- dados das visualizações ---------- */
+  var FK={geral:null,concursos:"c",residencia:"r",militar:"m"};
+  var FN={c:"Concursos",r:"Residência",m:"Militar"};
+  var MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  /* posições em quinzenas: 0 = início de jan, 24 = fim de dez */
+  var LANES={
+    c:[[0,1,"c","Lista e aulas"],[1,2,"l","Começo de ano"],[2,3,"b","Isca"],[3,4,"c","Lista VIP"],[4,5,"l","Consumidor"],[5,6,"b","Base"],[6,7,"c","Imersão"],[7,8,"l","Imersão #1"],[8,10,"b","Simulado 22/mai"],[10,11,"c","Lista aniv."],[11,12,"l","Aniversário"],[12,13,"b","Inscrições"],[13,14.5,"c","Desafio 21 dias"],[14.5,15,"l","2º sem."],[15,16,"b","Iscas"],[16,17,"c","Imersão"],[17,18,"l","Imersão #2"],[18,19,"b","Base alunos"],[19,20,"l","Black alunos"],[20,21.5,"c","Lista VIP Black"],[21.5,22.5,"l","Black"],[22.5,24,"b","Base 2028"]],
+    r:[[0,1,"c","Captação"],[1,2,"l","Lançamento"],[2,4,"b","Base"],[4,5,"l","Consumidor"],[5,8,"b","Pré-edital ENARE e USP"],[8,9,"l","Edital USP"],[9,10,"b","Base"],[10,11,"l","Edital ENARE"],[11,12,"l","Aniversário"],[12,14,"r","Revisão ENARE"],[14,15,"l","Edital UEL"],[15,16,"r","Revisão"],[16,17,"l","SES-PE e RM2"],[17,18,"r","Revisão UEL"],[18,19,"l","Edital SES-DF"],[19,20,"r","Revisão"],[20,21,"l","Unimontes"],[21,21.5,"c",""],[21.5,22.5,"l","Black"],[22.5,24,"r","Revisão SES"]],
+    m:[[0,2,"l","Edital Marinha"],[2,4,"l","Edital CADAR"],[4,6,"l","Edital EsFCEx"],[6,8,"c","Simulado 24/abr"],[8,12,"r","Revisão Marinha e CADAR"],[12,14,"r","Revisão EsFCEx"],[14,19,"b","Base para os editais de 2028"],[19,20,"l","Black alunos"],[20,21.5,"b","Base"],[21.5,22.5,"l","Black"],[22.5,24,"b","Lista Marinha 2028"]]
+  };
+  /* trilha: nome, frente, início base, início captação, início carrinho, fim carrinho */
+  var TRILHA=[["Começo de ano","c",-1,0,1,2],["Lançamento de residência","r",-1,0,1.4,2],["Mês do Consumidor","all",2,3,4,5],["Imersão Odon #1","c",5,6,7,8],["Aniversário Odon","all",8,10,11,12],["Lançamento de 2º semestre","c",11.5,13,14.5,15],["Imersão Odon #2","c",14,16,17,18],["Black dos Alunos","all",17,18.5,19,20],["Black Friday","all",18,20,21.5,22.5]];
+  var PAREDE=[
+    ["Lançamento 11–17/jan","Lançamento 22–28/jan","Edital Marinha"],
+    ["Sem carrinho · lista VIP a partir de 15/fev","Base · gabarito RM2","Edital CADAR"],
+    ["Consumidor 10–17/mar","Consumidor 10–17/mar","Edital EsFCEx + Consumidor"],
+    ["Imersão #1 · carrinho 15–20/abr","Lista de aviso USP e ENARE","Simulado 24/abr · revisão"],
+    ["Simulado 22/mai · lista do aniversário","Edital USP","Provas Marinha e CADAR"],
+    ["Aniversário 10–17/jun","Edital ENARE + aniversário","Simulado EsFCEx 19/jun · aniversário"],
+    ["Desafio 5–25 · lançamento 26–31/jul","Revisão ENARE","Prova EsFCEx"],
+    ["Iscas · Mentoria turma 2","Edital UEL · simulado 14/ago","Base 2028"],
+    ["Imersão #2 · carrinho 15–20/set","Gabarito ENARE · editais SES-PE e RM2","Base 2028"],
+    ["Black dos Alunos 19–25/out","Edital SES-DF · gabarito UEL","Black dos Alunos"],
+    ["Black 23–30/nov","Black: ENARE 2028 · edital Unimontes","Black: ciclo 2028"],
+    ["Onboarding · lista jan/2028","Provas SES-PE e SES-DF","Lista Marinha 2028"]];
+  var HOT=[0,2,3,5,6,8,9,10];
+  var PAINEL=[
+    [["Conteúdo “concursos 2027”","Lista e aulas 7–10/jan","Carrinho 11–17/jan"],["Gabaritos SES-DF, RM2 e Unimontes","Captação 4–17 · aulas 18–21/jan","Carrinho 22–28/jan"],["Lista de aviso montada em dezembro","Live “edital comentado”","Edital Marinha · preparatório"]],
+    [["Isca com verba baixa","Lista VIP a partir de 15/fev","Perpétuo, sem carrinho"],["Gabarito RM2","Ativação dos alunos de janeiro","Perpétuo, sem carrinho"],["Captação CADAR e Exército","Live “edital comentado”","Edital CADAR · preparatório"]],
+    [["Remarketing de quem não comprou","Grupo VIP 1–9/mar","Consumidor 10–17/mar"],["Iscas ENARE e USP","Grupo VIP","Consumidor 10–17/mar"],["Lista VIP","Live “edital comentado”","Edital EsFCEx + Consumidor"]],
+    [["Inscrições 29/mar–12/abr","Aulas da imersão 13–15/abr","Carrinho 15–20/abr"],["Lista de aviso USP e ENARE","Aulão “como é a prova da USP”","Preparatório pré-edital"],["Inscrições do simulado","Simulado 24/abr · correção 26/abr","Revisão Marinha e CADAR"]],
+    [["Simulado Concursos 22/mai","Lista do aniversário a partir de 24/mai","Perpétuo · Mentoria turma 1"],["Lista do aniversário","Live “edital da USP”","Edital USP · preparatório"],["Gabaritos Marinha e CADAR","Aulões de revisão","Revisão final"]],
+    [["Campanha de marca do aniversário","Evento 7–9/jun","Aniversário 10–17/jun"],["Campanha de marca","Live “edital do ENARE”","ENARE dentro do aniversário"],["Inscrições do simulado","Simulado EsFCEx 19/jun","Aniversário · revisão EsFCEx"]],
+    [["Inscrições do desafio","Desafio 5–25/jul","Lançamento 26–31/jul"],["Captação UEL, SES-PE e SES-DF","Aulões de revisão ENARE","Revisão ENARE"],["Gabarito EsFCEx","—","Revisão final EsFCEx"]],
+    [["Iscas dos editais do 2º semestre","Webinar de cronograma","Perpétuo · Mentoria turma 2"],["Inscrições do simulado","Simulado ENARE + USP 14/ago","Edital UEL · revisão ENARE e USP"],["Lista de espera 2028","Nutrição da lista","Preparatório 2028 no perpétuo"]],
+    [["Inscrições 30/ago–12/set","Aulas da imersão 13–15/set","Carrinho 15–20/set"],["Gabarito ENARE e USP","Simulado UEL 25/set","Editais SES-PE e RM2 · revisão UEL"],["Lista de espera 2028","Aulão “provas de 2027”","Perpétuo"]],
+    [["Ativação da base de alunos","Aviso exclusivo 11–18/out","Black dos Alunos 19–25/out"],["Gabarito UEL","Live “edital SES-DF”","Edital SES-DF · Black dos Alunos"],["Lista de espera 2028","Aviso exclusivo à base","Black dos Alunos"]],
+    [["Última semana da lista VIP","Esquenta 15–21/nov","Black 23–30/nov"],["Simulado SES 6/nov","Correção · esquenta","Black: ENARE 2028 · edital Unimontes"],["Lista VIP da Black","Esquenta 15–21/nov","Black: ciclo militar 2028"]],
+    [["Conteúdo “concursos 2028”","Onboarding · lista jan/2028","Recuperação da Black até 7/dez"],["Gabarito SES-PE e SES-DF","Captação do lançamento 2028","Revisão final RM2"],["Lista de aviso Marinha 2028","Onboarding da Black","Perpétuo"]]];
+  var MCUR=0;
+
+  var MODELS={
+    raias:{t:"Raias por frente",d:"Uma faixa por frente ao longo do ano. Mostra a sequência base → captação → lançamento de ponta a ponta."},
+    trilha:{t:"Trilha dos lançamentos",d:"Uma linha por lançamento com os três blocos encaixados. Mostra quanto tempo de base e captação vem antes de cada carrinho e o intervalo entre eles."},
+    parede:{t:"Calendário de parede",d:"Os doze meses em grade, com o que acontece em cada frente. Meses com borda rosa têm carrinho."},
+    painel:{t:"Painel do mês",d:"Escolha o mês e veja cada frente com base, captação e venda."}
+  };
+  function sgs(list,thin){return list.map(function(s){var a=Math.max(s[0],0),w=(s[1]-a)/24*100;return '<div class="sg '+s[2]+'" title="'+s[3]+'" style="left:'+(a/24*100)+'%;width:'+w+'%">'+s[3]+'</div>'}).join("")}
+  function monthsRow(){return '<div class="tl-row"><span></span><div class="tl-months">'+MES.map(function(m){return "<span>"+m.slice(0,3)+"</span>"}).join("")+"</div></div>"}
+  function legend(items){document.getElementById("viz-legend").innerHTML=items.map(function(i){return '<span><i class="sw" style="background:'+i[0]+'"></i>'+i[1]+"</span>"}).join("")}
+  var LEG_FASE=[["var(--base)","Aumento de base"],["var(--capt)","Captação"],["var(--pink)","Lançamento ou edital"],["var(--rev)","Revisão"]];
+  var LEG_FRENTE=[["var(--conc)","Concursos"],["var(--resi)","Residência"],["var(--mil)","Militar"]];
+  function renderViz(){
+    var f=FK[FRONT], keys=f?[f]:["c","r","m"], v=document.getElementById("viz"), h="";
+    document.querySelectorAll(".mtab").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-m")===MODEL?"true":"false")});
+    if(!MODELS[MODEL])MODEL="raias";
+    document.getElementById("viz-title").textContent=MODELS[MODEL].t;
+    document.getElementById("viz-desc").textContent=MODELS[MODEL].d;
+    document.getElementById("viz-eyebrow").textContent="Visão do ano · "+(f?FN[f]:"todas as frentes");
+    if(MODEL==="raias"){
+      legend(LEG_FASE);
+      h='<div class="viz-scroll"><div class="tl wide">'+monthsRow()+keys.map(function(k){return '<div class="tl-row"><span class="tl-lab" style="color:var(--'+({c:"conc",r:"resi",m:"mil"})[k]+')">'+FN[k]+'</span><div class="tl-trk">'+sgs(LANES[k])+"</div></div>"}).join("")+"</div></div>";
+    }else if(MODEL==="trilha"){
+      legend([["var(--base)","Aumento de base"],["var(--capt)","Captação e aquecimento"],["var(--pink)","Carrinho"]]);
+      var rows=TRILHA.filter(function(r){return !f||r[1]==="all"||r[1]===f});
+      h='<div class="viz-scroll"><div class="tl">'+monthsRow()+rows.map(function(r){var segs=[];if(r[3]>Math.max(r[2],0))segs.push([r[2],r[3],"b","Base"]);segs.push([r[3],r[4],"c","Captação"]);segs.push([r[4],r[5],"l","Carrinho"]);return '<div class="tl-row"><span class="tl-lab" style="font-size:.84rem">'+r[0]+'</span><div class="tl-trk thin">'+sgs(segs)+"</div></div>"}).join("")+"</div></div>";
+    }else if(MODEL==="parede"){
+      legend(LEG_FRENTE);
+      var idx={c:0,r:1,m:2};
+      h='<div class="wall">'+MES.map(function(m,i){return '<div class="wm'+(HOT.indexOf(i)>-1?" hot":"")+'"><h3>'+m+"</h3>"+keys.map(function(k){return '<div class="wi '+k+'">'+PAREDE[i][idx[k]]+"</div>"}).join("")+"</div>"}).join("")+"</div>";
+    }else{
+      legend([["var(--base)","Base"],["var(--capt)","Captação"],["var(--pink)","Venda"]]);
+      var idx2={c:0,r:1,m:2};
+      h='<div class="mpick">'+MES.map(function(m,i){return '<button type="button" data-i="'+i+'" class="'+(HOT.indexOf(i)>-1?"hot":"")+'" aria-pressed="'+(i===MCUR)+'">'+m.slice(0,3)+"</button>"}).join("")+'</div><div class="pan">'+keys.map(function(k){var d=PAINEL[MCUR][idx2[k]];return '<div class="pc"><h3 style="border-color:var(--'+({c:"conc",r:"resi",m:"mil"})[k]+')">'+FN[k]+'</h3><span class="st">1. Base</span><div class="sv b">'+d[0]+'</div><span class="st">2. Captação</span><div class="sv c">'+d[1]+'</div><span class="st">3. Venda</span><div class="sv l">'+d[2]+"</div></div>"}).join("")+"</div>";
+    }
+    v.innerHTML=h;
+  }
+  document.getElementById("viz").addEventListener("click",function(e){var b=e.target.closest(".mpick button");if(!b)return;MCUR=+b.getAttribute("data-i");renderViz()});
+  try{MCUR=Math.min(11,Math.max(0,new Date().getFullYear()===2027?new Date().getMonth():0))}catch(e){}
+
+  document.querySelectorAll(".tab[data-v]").forEach(function(b){
     b.addEventListener("click",function(){
       var v=b.getAttribute("data-v");
       if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);
