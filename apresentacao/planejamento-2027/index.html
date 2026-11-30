@@ -118,25 +118,25 @@ tr.hl td{background:rgba(238,42,123,.08)}
 
 <style>
 /* calendários */
-.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;flex:1;min-height:0}
-.mc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:18px;flex:1;min-height:0}
+.mc{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .mc.hot{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink) inset}
 .mc.quiet{opacity:.72}
-.mc h4{font:900 22px/1 var(--display);display:flex;justify-content:space-between;align-items:baseline}
-.mc h4 small{font:800 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-hi)}
-.it{display:grid;grid-template-columns:12px 1fr;gap:9px;align-items:start;font-size:15px;line-height:1.3;color:#d9d6df}
-.it i{width:12px;height:12px;border-radius:3px;margin-top:3px}
+.mc h4{font:900 32px/1 var(--display);display:flex;justify-content:space-between;align-items:baseline}
+.mc h4 small{font:800 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--pink-hi)}
+.it{display:grid;grid-template-columns:16px 1fr;gap:12px;align-items:start;font-size:21px;line-height:1.3;color:#d9d6df}
+.it i{width:16px;height:16px;border-radius:4px;margin-top:5px}
 .it.b i{background:var(--base)} .it.c i{background:var(--capt)} .it.l i{background:var(--pink)} .it.r i{background:var(--rev)}
 .it.l{color:#fff;font-weight:700}
 .calhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:18px}
-.calhead h2{font-size:52px}
+.calhead h2{font-size:52px} .calhead h2 .sem{color:var(--mute);font-weight:800}
 .calhead .lead{font-size:20px;margin-top:10px;max-width:900px}
 .legend.sm{font-size:15px;gap:18px;flex-wrap:wrap;justify-content:flex-end;max-width:420px}
 /* unificado */
-.uni{display:grid;grid-template-columns:150px repeat(12,1fr);gap:8px;flex:1;min-height:0;align-content:start}
-.uni .h{font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;padding:6px 0}
-.uni .rl{font:800 18px/1.1 var(--display);display:flex;align-items:center}
-.uni .cell{border-radius:10px;padding:11px 9px;font:600 15px/1.25 var(--body);min-height:140px;display:flex;align-items:flex-start}
+.uni{display:grid;grid-template-columns:190px repeat(6,1fr);gap:10px;flex:1;min-height:0;align-content:start}
+.uni .h{font:800 20px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:center;padding:6px 0}
+.uni .rl{font:800 24px/1.1 var(--display);display:flex;align-items:center}
+.uni .cell{border-radius:12px;padding:14px 14px;font:600 21px/1.25 var(--body);min-height:130px;display:flex;align-items:flex-start}
 .cell.b{background:rgba(31,138,109,.28);color:var(--base-ink)} .cell.c{background:rgba(51,70,224,.34);color:var(--capt-ink)}
 .cell.l{background:var(--pink);color:#fff} .cell.r{background:rgba(242,169,59,.3);color:#ffe0b0} .cell.q{background:var(--panel);color:var(--dim)}
 .uni .launch .cell{min-height:64px}
@@ -172,33 +172,60 @@ tr.hl td{background:rgba(238,42,123,.08)}
   <span class="num">02</span>
 </section>
 
-<section class="slide" data-cal="c">
-  <div class="top"><span class="eyebrow" style="color:var(--conc)">Calendário 1 de 3</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Concursos <em>públicos</em></h2><p class="lead">Perpétuo o ano todo, com sete lançamentos por cima e a Black dos Alunos em outubro.</p></div><div class="legend sm"></div></div>
+<section class="slide" data-cal="c" data-sem="1">
+  <div class="top"><span class="eyebrow" style="color:var(--conc)">Calendário 1 de 3 · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Concursos <em>públicos</em> <span class="sem">· 1º semestre</span></h2><p class="lead">Perpétuo o ano todo, com sete lançamentos por cima e a Black dos Alunos em outubro.</p></div><div class="legend sm"></div></div>
   <div class="cal in" style="--d:1"></div>
-  <span class="num">03</span>
+  <span class="num"></span>
 </section>
 
-<section class="slide" data-cal="r">
-  <div class="top"><span class="eyebrow" style="color:var(--resi)">Calendário 2 de 3</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Residência</h2><p class="lead">Lançamento em janeiro e um ciclo por edital: ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes.</p></div><div class="legend sm"></div></div>
+<section class="slide" data-cal="c" data-sem="2">
+  <div class="top"><span class="eyebrow" style="color:var(--conc)">Calendário 1 de 3 · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Concursos <em>públicos</em> <span class="sem">· 2º semestre</span></h2><p class="lead">Perpétuo o ano todo, com sete lançamentos por cima e a Black dos Alunos em outubro.</p></div><div class="legend sm"></div></div>
   <div class="cal in" style="--d:1"></div>
-  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span>
-  <span class="num">04</span>
+  <span class="num"></span>
 </section>
 
-<section class="slide" data-cal="m">
-  <div class="top"><span class="eyebrow" style="color:var(--mil)">Calendário 3 de 3</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Militar</h2><p class="lead">Marinha, CADAR e EsFCEx: editais de janeiro a março, provas de maio a julho e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"></div></div>
+<section class="slide" data-cal="r" data-sem="1">
+  <div class="top"><span class="eyebrow" style="color:var(--resi)">Calendário 2 de 3 · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Residência <span class="sem">· 1º semestre</span></h2><p class="lead">Lançamento em janeiro e um ciclo por edital: ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes.</p></div><div class="legend sm"></div></div>
   <div class="cal in" style="--d:1"></div>
-  <span class="num">05</span>
+  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span><span class="num"></span>
 </section>
 
-<section class="slide">
-  <div class="top"><span class="eyebrow">Os três juntos</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in" style="margin-bottom:14px"><div><h2>Calendário <em>unificado</em> 2027</h2></div><div class="legend sm"></div></div>
-  <div class="uni in" style="--d:1" id="uni"></div>
-  <span class="num">06</span>
+<section class="slide" data-cal="r" data-sem="2">
+  <div class="top"><span class="eyebrow" style="color:var(--resi)">Calendário 2 de 3 · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Residência <span class="sem">· 2º semestre</span></h2><p class="lead">Lançamento em janeiro e um ciclo por edital: ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes.</p></div><div class="legend sm"></div></div>
+  <div class="cal in" style="--d:1"></div>
+  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span><span class="num"></span>
+</section>
+
+<section class="slide" data-cal="m" data-sem="1">
+  <div class="top"><span class="eyebrow" style="color:var(--mil)">Calendário 3 de 3 · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Militar <span class="sem">· 1º semestre</span></h2><p class="lead">Marinha, CADAR e EsFCEx: editais de janeiro a março, provas de maio a julho e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"></div></div>
+  <div class="cal in" style="--d:1"></div>
+  <span class="num"></span>
+</section>
+
+<section class="slide" data-cal="m" data-sem="2">
+  <div class="top"><span class="eyebrow" style="color:var(--mil)">Calendário 3 de 3 · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in"><div><h2>Militar <span class="sem">· 2º semestre</span></h2><p class="lead">Marinha, CADAR e EsFCEx: editais de janeiro a março, provas de maio a julho e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"></div></div>
+  <div class="cal in" style="--d:1"></div>
+  <span class="num"></span>
+</section>
+
+<section class="slide" data-uni="1">
+  <div class="top"><span class="eyebrow">Os três juntos · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in" style="margin-bottom:14px"><div><h2>Calendário <em>unificado</em> <span class="sem">· 1º semestre</span></h2></div><div class="legend sm"></div></div>
+  <div class="uni in" style="--d:1"></div>
+  <span class="num"></span>
+</section>
+
+<section class="slide" data-uni="2">
+  <div class="top"><span class="eyebrow">Os três juntos · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="calhead in" style="margin-bottom:14px"><div><h2>Calendário <em>unificado</em> <span class="sem">· 2º semestre</span></h2></div><div class="legend sm"></div></div>
+  <div class="uni in" style="--d:1"></div>
+  <span class="num"></span>
 </section>
 
 <section class="slide cover">
@@ -268,8 +295,8 @@ tr.hl td{background:rgba(238,42,123,.08)}
   var LEG='<span><i style="background:var(--base)"></i>Base</span><span><i style="background:var(--capt)"></i>Captação</span><span><i style="background:var(--pink)"></i>Lançamento ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span>';
   document.querySelectorAll(".legend.sm").forEach(function(l){l.innerHTML=LEG});
   document.querySelectorAll("[data-cal]").forEach(function(sl){
-    var k=sl.getAttribute("data-cal");
-    sl.querySelector(".cal").innerHTML=CAL[k].map(function(m,i){
+    var k=sl.getAttribute("data-cal"),off=sl.getAttribute("data-sem")==="2"?6:0;
+    sl.querySelector(".cal").innerHTML=CAL[k].slice(off,off+6).map(function(m,j){var i=j+off;
       var hot=m[1].some(function(x){return x[0]==="l"});
       return '<div class="mc'+(hot?" hot":"")+(QUIET[k].indexOf(i)>-1?" quiet":"")+'"><h4>'+MES[i]+(m[0]?"<small>"+m[0]+"</small>":"")+"</h4>"+m[1].map(function(x){return '<div class="it '+x[0]+'"><i></i><span>'+x[1]+"</span></div>"}).join("")+"</div>";
     }).join("");
@@ -282,9 +309,13 @@ tr.hl td{background:rgba(238,42,123,.08)}
     "Militar":[["l","Edital Marinha"],["l","Edital CADAR"],["l","Edital EsFCEx + Consumidor"],["c","Simulado 24/4"],["r","Provas Marinha e CADAR"],["c","Simulado EsFCEx · aniv."],["r","Prova EsFCEx"],["b","Base 2028"],["b","Base 2028"],["l","Black alunos"],["l","Black"],["b","Lista Marinha 2028"]]
   };
   var COR={"Lançamentos":"var(--pink-hi)","Concursos":"var(--conc)","Residência":"var(--resi)","Militar":"var(--mil)"};
-  var h='<span></span>'+MES.map(function(m){return '<span class="h">'+m+"</span>"}).join("");
-  Object.keys(U).forEach(function(k){h+='<span class="rl" style="color:'+COR[k]+'">'+k+"</span>"+U[k].map(function(c){return '<div class="cell '+c[0]+'"'+(k==="Lançamentos"?' style="min-height:96px"':"")+">"+c[1]+"</div>"}).join("")});
-  document.getElementById("uni").innerHTML=h;
+  document.querySelectorAll("[data-uni]").forEach(function(sl){
+    var off=sl.getAttribute("data-uni")==="2"?6:0;
+    var h='<span></span>'+MES.slice(off,off+6).map(function(m){return '<span class="h">'+m+"</span>"}).join("");
+    Object.keys(U).forEach(function(k){h+='<span class="rl" style="color:'+COR[k]+'">'+k+"</span>"+U[k].slice(off,off+6).map(function(c){return '<div class="cell '+c[0]+'"'+(k==="Lançamentos"?' style="min-height:90px"':"")+">"+c[1]+"</div>"}).join("")});
+    sl.querySelector(".uni").innerHTML=h;
+  });
+  document.querySelectorAll(".slide .num").forEach(function(n,i){n.textContent=String(i+1).padStart(2,"0")});
 
   var S=[].slice.call(document.querySelectorAll(".slide")),cur=0,st=document.getElementById("stage");
   function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform="translate("+((innerWidth-1600*k)/2)+"px,"+((innerHeight-900*k)/2)+"px) scale("+k+")"}
