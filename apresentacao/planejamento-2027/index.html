@@ -141,10 +141,19 @@ tr.hl td{background:rgba(238,42,123,.08)}
 .cell.l{background:var(--pink);color:#fff} .cell.r{background:rgba(242,169,59,.3);color:#ffe0b0} .cell.q{background:var(--panel);color:var(--dim)}
 .uni .launch .cell{min-height:64px}
 </style>
-</head>
+
+<style>
+.tri{display:grid;grid-template-columns:auto 1fr auto 1fr auto 1fr auto 1fr;align-items:stretch;gap:14px}
+.ex{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ex div{border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.ex b{font:900 40px/1 var(--display)} .ex span{font:700 18px/1.3 var(--body)}
+td.pad{padding-top:10px;padding-bottom:10px}
+.tbl.tight td{font-size:17px}
+.tbl.lt td{padding:12px 14px;font-size:20px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:0}
+</style></head>
 <body>
 <div id="viewport"><div id="stage">
-
 <section class="slide cover">
   <div class="ring"></div><div class="ring r2"></div>
   <div class="top"><img class="logo" src="logo-odon.png" alt="OdonConcursos"></div>
@@ -152,99 +161,98 @@ tr.hl td{background:rgba(238,42,123,.08)}
     <span class="eyebrow in">Apresentação à diretoria</span>
     <h1 class="in" style="--d:1">Calendário de<br>marketing <em>2027</em></h1>
     <p class="lead in" style="--d:2">Os três calendários, <b>concursos, residência e militar</b>, e no final os três juntos em um só.</p>
-  </div>
-  <span class="num">01</span>
-</section>
+  </div><span class="num"></span></section>
 
 <section class="slide">
-  <div class="top"><span class="eyebrow">A lógica dos três calendários</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="top"><span class="eyebrow">A lógica de todo lançamento</span><img class="logo" src="logo-odon.png" alt=""></div>
   <div class="body">
-    <h2 class="in">Todo lançamento tem <em>três tempos</em></h2>
+    <h2 class="in">Aumento de base → mentoria → <em>evento de vendas</em></h2>
     <div class="flow in" style="--d:1">
-      <div class="fstep fs-b"><span class="k">Antes</span><h3>1. Aumento de base</h3><p>Simulado, imersão, desafio, isca de edital ou gabarito ao vivo. Lead novo entrando.</p></div>
+      <div class="fstep fs-b"><span class="k">Gera lead novo</span><h3>1. Aumento de base</h3><p>Simulado Nacional (ou Imersão), gratuito, com premiação e sorteio. Inscrições abrem cerca de 3 semanas antes.</p></div>
       <span class="arrow">→</span>
-      <div class="fstep fs-c"><span class="k">Semanas antes</span><h3>2. Captação</h3><p>Lista VIP ou aulas do lançamento, grupo, aprovados e spoiler da oferta.</p></div>
+      <div class="fstep fs-c"><span class="k">Gera consciência</span><h3>2. Mentoria</h3><p>Ao vivo, logo depois do simulado: o resultado de cada um, o que falta para passar e como a Odon resolve.</p></div>
       <span class="arrow">→</span>
-      <div class="fstep fs-l"><span class="k">Carrinho</span><h3>3. Lançamento</h3><p>Oferta com prazo, SDR no WhatsApp, recuperação e downsell.</p></div>
+      <div class="fstep fs-l"><span class="k">Gera venda</span><h3>3. Evento de vendas</h3><p>Abertura do carrinho com oferta e prazo, SDR no WhatsApp, recuperação e downsell.</p></div>
     </div>
-    <p class="lead in" style="--d:2">Nos calendários, cada mês mostra as três etapas com essas cores. Na residência e no militar, a <b>revisão</b> (amarelo) fecha o ciclo de cada edital.</p>
-  </div>
-  <span class="num">02</span>
-</section>
+    <div class="ex in" style="--d:2">
+      <div style="background:var(--panel);border:1px solid var(--line)"><span style="color:var(--mute)">Exemplo · Maratona Odon</span><b style="font-size:26px">Janeiro</b></div>
+      <div class="fs-b"><b>9–10</b><span>Simulado Nacional Odon</span></div>
+      <div class="fs-c"><b>11</b><span>Mentoria</span></div>
+      <div class="fs-l"><b>12</b><span>Abertura do carrinho</span></div>
+    </div>
+  </div><span class="num"></span></section>
 
 <section class="slide">
-  <div class="top"><span class="eyebrow">Os grandes eventos de 2027</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="body" style="gap:22px">
-    <h2 class="in">Captação grande antes de <em>cada pico de venda</em></h2>
-    <div class="grid g4 in" style="--d:1">
-      <div class="card hl"><span class="lab">Janeiro · lançamento</span><h3>Maratona Odon</h3><p><b>Simulado Nacional Odon #1</b> em 9 e 10/jan, <b>mentoria</b> em 11/jan e carrinho a partir de <b>12/jan</b>. Residência abre em <b>19/jan</b>.</p></div>
-      <div class="card"><span class="lab">Maio · captação</span><h3>Simulado Nacional #2</h3><p><b>Sáb 15/mai.</b> Gratuito, aberto a todos os dentistas, com cadernos de concursos, residência e militar e ranking nacional.</p></div>
-      <div class="card hl"><span class="lab">Junho · lançamento</span><h3>Aniversário Odon</h3><p>Live de aniversário no <b>domingo 6/6</b> e carrinho de 6 a 13/jun, abastecido pelo Simulado Nacional.</p></div>
-      <div class="card hl"><span class="lab">Julho · lançamento</span><h3>Black de Julho</h3><p>A <b>Black fora de época</b>, de 26 a 31/jul, nas três frentes, depois do Desafio 21 dias.</p></div>
-      <div class="card"><span class="lab">Agosto · captação</span><h3>Simulado Nacional #3</h3><p><b>Sáb 21/ago.</b> Mesmo formato do de maio. Abastece a Imersão #2 e as duas Blacks.</p></div>
-      <div class="card"><span class="lab">Abril e setembro</span><h3>Imersões Odon</h3><p>Três dias de aulas gratuitas com carrinho no fim: 13–15/abr e 13–15/set.</p></div>
-      <div class="card hl"><span class="lab">Outubro · alunos</span><h3>Black dos Alunos</h3><p>Oferta só para a base, de 19 a 25/out, fechando no Dia do Dentista.</p></div>
-      <div class="card hl"><span class="lab">Novembro · todos</span><h3>Black Friday</h3><p>Lista VIP desde 26/out e carrinho de 23 a 30/nov.</p></div>
+  <div class="top"><span class="eyebrow">Os nove lançamentos de 2027</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="body" style="gap:14px">
+    <h2 class="in" style="font-size:44px">Todo lançamento com <em>base e mentoria</em> antes</h2>
+    <div class="tbl tight lt in" style="--d:1"><table>
+      <thead><tr><th>Lançamento</th><th>1. Aumento de base</th><th>2. Mentoria</th><th>3. Evento de vendas</th></tr></thead>
+      <tbody><tr><td><b>Maratona Odon</b> <span style="font-size:14px;color:var(--dim)">· Concursos</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional Odon · sáb 9 e dom 10/jan</td><td class="n" style="color:var(--capt-ink)">seg 11/jan</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 12–18/jan</td></tr><tr><td><b>Lançamento de residência</b> <span style="font-size:14px;color:var(--dim)">· Residência</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional Residência · sáb 16 e dom 17/jan</td><td class="n" style="color:var(--capt-ink)">seg 18/jan</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 19–25/jan</td></tr><tr class=hl><td><b>Mês do Consumidor</b> <span style="font-size:14px;color:var(--dim)">· Todas</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional Militar · sáb 6 e dom 7/mar</td><td class="n" style="color:var(--capt-ink)">seg 8/mar</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 9–15/mar</td></tr><tr><td><b>Imersão Odon</b> <span style="font-size:14px;color:var(--dim)">· Concursos</span></td><td><span class="dot" style="background:var(--base)"></span>Imersão Odon · sáb 10 e dom 11/abr</td><td class="n" style="color:var(--capt-ink)">seg 12/abr</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 13–19/abr</td></tr><tr class=hl><td><b>Aniversário Odon</b> <span style="font-size:14px;color:var(--dim)">· Todas</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional de Aniversário · sáb 29 e dom 30/mai</td><td class="n" style="color:var(--capt-ink)">sáb 5/jun</td><td><span class="dot" style="background:var(--pink)"></span>live de aniversário e abertura dom 6/6</td></tr><tr class=hl><td><b>Black de Julho</b> <span style="font-size:14px;color:var(--dim)">· Todas</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional ENARE · sáb 24 e dom 25/jul</td><td class="n" style="color:var(--capt-ink)">seg 26/jul</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 27/jul–2/ago</td></tr><tr><td><b>Maratona Odon · setembro</b> <span style="font-size:14px;color:var(--dim)">· Concursos</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional Odon · sáb 11 e dom 12/set</td><td class="n" style="color:var(--capt-ink)">seg 13/set</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 14–20/set</td></tr><tr class=hl><td><b>Black dos Alunos</b> <span style="font-size:14px;color:var(--dim)">· Alunos</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado dos Alunos · sáb 16 e dom 17/out</td><td class="n" style="color:var(--capt-ink)">seg 18/out</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 19–25/out</td></tr><tr class=hl><td><b>Black Friday</b> <span style="font-size:14px;color:var(--dim)">· Todas</span></td><td><span class="dot" style="background:var(--base)"></span>Simulado Nacional Odon · sáb 20 e dom 21/nov</td><td class="n" style="color:var(--capt-ink)">seg 22/nov</td><td><span class="dot" style="background:var(--pink)"></span>carrinho 23–30/nov (Black Friday sex 26)</td></tr></tbody></table></div>
+  </div><span class="num"></span></section>
+
+<section class="slide">
+  <div class="top"><span class="eyebrow">Simulados Nacionais</span><img class="logo" src="logo-odon.png" alt=""></div>
+  <div class="body" style="gap:16px">
+    <h2 class="in" style="font-size:46px">Simulados Nacionais com <em>premiação e sorteio</em></h2>
+    <div class="grid g3 in" style="--d:1">
+      <div class="card"><span class="lab">Para todos</span><p>Gratuitos e abertos a qualquer dentista, com <b>ranking nacional</b> e live de correção.</p></div>
+      <div class="card hl"><span class="lab">Premiação</span><p>Prêmios para os <b>primeiros colocados</b> de cada simulado.</p></div>
+      <div class="card hl"><span class="lab">Sorteio</span><p><b>Sorteio entre todos que participarem</b>, para puxar inscrição e presença.</p></div>
     </div>
-  </div>
-  <span class="num"></span>
-</section>
+    <p class="lead in" style="--d:2;margin-top:0">Além dos simulados de lançamento (Odon, Residência, Militar, Aniversário), cada prova grande ganha o seu <b>Simulado Nacional</b> na fase de revisão:</p>
+    <div class="tbl tight in" style="--d:3"><table>
+      <thead><tr><th>Data</th><th>Simulado</th><th>Frente</th><th>Prova</th><th>Vende depois</th></tr></thead>
+      <tbody><tr><td class="n">sáb 24/abr</td><td><b>Simulado Nacional Marinha + CADAR</b></td><td><span class="tag m">Militar</span></td><td>Provas em maio e junho</td><td>Revisão final Marinha e CADAR</td></tr><tr><td class="n">sáb 19/jun</td><td><b>Simulado Nacional EsFCEx</b></td><td><span class="tag m">Militar</span></td><td>Prova em julho</td><td>Revisão final EsFCEx</td></tr><tr><td class="n">sáb 24 e dom 25/jul</td><td><b>Simulado Nacional ENARE</b></td><td><span class="tag r">Residência</span></td><td>Prova em setembro</td><td>Black de Julho e revisão ENARE</td></tr><tr><td class="n">sáb 14/ago</td><td><b>Simulado Nacional USP</b></td><td><span class="tag r">Residência</span></td><td>Prova em setembro</td><td>Revisão USP</td></tr><tr><td class="n">sáb 25/set</td><td><b>Simulado Nacional UEL</b></td><td><span class="tag r">Residência</span></td><td>Prova em outubro</td><td>Revisão UEL</td></tr><tr><td class="n">sáb 6/nov</td><td><b>Simulado Nacional SES-PE e SES-DF</b></td><td><span class="tag r">Residência</span></td><td>Provas em dezembro</td><td>Revisão SES e Black</td></tr></tbody></table></div>
+  </div><span class="num"></span></section>
 
-<section class="slide" data-cal="c" data-sem="1">
+<section class="slide">
   <div class="top"><span class="eyebrow" style="color:var(--conc)">Calendário 1 de 3 · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Concursos <em>públicos</em> <span class="sem">· 1º semestre</span></h2><p class="lead">Perpétuo o ano todo, com a Maratona Odon em janeiro, três Simulados Nacionais, a Black de Julho e a Black dos Alunos em outubro.</p></div><div class="legend sm"></div></div>
-  <div class="cal in" style="--d:1"></div>
-  <span class="num"></span>
-</section>
+  <div class="calhead in"><div><h2>Concursos <em>públicos</em> <span class="sem">· 1º semestre</span></h2><p class="lead">Perpétuo o ano todo, com Maratona em janeiro e setembro, Consumidor, Imersão, Aniversário, Black de Julho e as duas Blacks.</p></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="cal in" style="--d:1"><div class="mc hot"><h4>Jan<small>Maratona</small></h4><div class="it b"><i></i><span>Simulado Nacional Odon 9–10/jan</span></div><div class="it c"><i></i><span>Mentoria 11/jan</span></div><div class="it l"><i></i><span>Maratona Odon · carrinho 12–18/jan</span></div></div><div class="mc quiet"><h4>Fev<small>sem carrinho</small></h4><div class="it b"><i></i><span>Isca de edital com verba baixa</span></div><div class="it b"><i></i><span>Inscrições do Simulado Nacional a partir de 15/fev</span></div><div class="it r"><i></i><span>Ativação dos alunos de janeiro</span></div></div><div class="mc hot"><h4>Mar<small>Consumidor</small></h4><div class="it b"><i></i><span>Simulado Nacional 6–7/mar</span></div><div class="it c"><i></i><span>Mentoria 8/mar</span></div><div class="it l"><i></i><span>Mês do Consumidor 9–15/mar</span></div></div><div class="mc hot"><h4>Abr<small>Imersão</small></h4><div class="it b"><i></i><span>Imersão Odon 10–11/abr</span></div><div class="it c"><i></i><span>Mentoria 12/abr</span></div><div class="it l"><i></i><span>Carrinho da imersão 13–19/abr</span></div></div><div class="mc"><h4>Mai</h4><div class="it b"><i></i><span>Inscrições do Simulado de Aniversário a partir de 3/mai</span></div><div class="it b"><i></i><span>Simulado Nacional de Aniversário 29–30/mai</span></div><div class="it r"><i></i><span>Perpétuo · Mentoria OdonClass turma 1</span></div></div><div class="mc hot"><h4>Jun<small>Aniversário</small></h4><div class="it c"><i></i><span>Mentoria sáb 5/jun</span></div><div class="it l"><i></i><span>Aniversário Odon · abertura dom 6/6</span></div><div class="it l"><i></i><span>Carrinho até 13/jun</span></div></div></div>
+  <span class="num"></span></section>
 
-<section class="slide" data-cal="c" data-sem="2">
+<section class="slide">
   <div class="top"><span class="eyebrow" style="color:var(--conc)">Calendário 1 de 3 · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Concursos <em>públicos</em> <span class="sem">· 2º semestre</span></h2><p class="lead">Perpétuo o ano todo, com a Maratona Odon em janeiro, três Simulados Nacionais, a Black de Julho e a Black dos Alunos em outubro.</p></div><div class="legend sm"></div></div>
-  <div class="cal in" style="--d:1"></div>
-  <span class="num"></span>
-</section>
+  <div class="calhead in"><div><h2>Concursos <em>públicos</em> <span class="sem">· 2º semestre</span></h2><p class="lead">Perpétuo o ano todo, com Maratona em janeiro e setembro, Consumidor, Imersão, Aniversário, Black de Julho e as duas Blacks.</p></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="cal in" style="--d:1"><div class="mc hot"><h4>Jul<small>Black de Julho</small></h4><div class="it b"><i></i><span>Simulado Nacional 24–25/jul</span></div><div class="it c"><i></i><span>Mentoria 26/jul</span></div><div class="it l"><i></i><span>Black de Julho 27/jul–2/ago</span></div></div><div class="mc"><h4>Ago</h4><div class="it b"><i></i><span>Inscrições do Simulado Nacional de setembro a partir de 16/ago</span></div><div class="it b"><i></i><span>Iscas dos editais do 2º semestre</span></div><div class="it r"><i></i><span>Perpétuo · Mentoria OdonClass turma 2</span></div></div><div class="mc hot"><h4>Set<small>Maratona</small></h4><div class="it b"><i></i><span>Simulado Nacional Odon 11–12/set</span></div><div class="it c"><i></i><span>Mentoria 13/set</span></div><div class="it l"><i></i><span>Maratona Odon · carrinho 14–20/set</span></div></div><div class="mc hot"><h4>Out<small>Black alunos</small></h4><div class="it b"><i></i><span>Simulado dos Alunos 16–17/out</span></div><div class="it c"><i></i><span>Mentoria dos alunos 18/out</span></div><div class="it l"><i></i><span>Black dos Alunos 19–25/out</span></div></div><div class="mc hot"><h4>Nov<small>Black</small></h4><div class="it b"><i></i><span>Simulado Nacional Odon 20–21/nov</span></div><div class="it c"><i></i><span>Mentoria 22/nov</span></div><div class="it l"><i></i><span>Black Friday 23–30/nov</span></div></div><div class="mc"><h4>Dez</h4><div class="it b"><i></i><span>Conteúdo “concursos 2028”</span></div><div class="it b"><i></i><span>Inscrições da Maratona 2028 a partir de 14/dez</span></div><div class="it r"><i></i><span>Onboarding da Black</span></div></div></div>
+  <span class="num"></span></section>
 
-<section class="slide" data-cal="r" data-sem="1">
+<section class="slide">
   <div class="top"><span class="eyebrow" style="color:var(--resi)">Calendário 2 de 3 · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Residência <span class="sem">· 1º semestre</span></h2><p class="lead">Lançamento em janeiro e um ciclo por edital: ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes.</p></div><div class="legend sm"></div></div>
-  <div class="cal in" style="--d:1"></div>
-  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span><span class="num"></span>
-</section>
+  <div class="calhead in"><div><h2>Residência <span class="sem">· 1º semestre</span></h2><p class="lead">Lançamento em janeiro, um Simulado Nacional por prova (ENARE, USP, UEL, SES) e a saída de cada edital como evento de vendas.</p></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="cal in" style="--d:1"><div class="mc hot"><h4>Jan<small>Lançamento</small></h4><div class="it b"><i></i><span>Simulado Nacional Residência 16–17/jan</span></div><div class="it c"><i></i><span>Mentoria 18/jan</span></div><div class="it l"><i></i><span>Lançamento de residência 19–25/jan</span></div><div class="it r"><i></i><span>Provas SES-DF, RM2 e Unimontes</span></div></div><div class="mc quiet"><h4>Fev<small>sem carrinho</small></h4><div class="it b"><i></i><span>Gabarito RM2 · provas antigas comentadas</span></div><div class="it r"><i></i><span>Ativação dos alunos de janeiro</span></div></div><div class="mc hot"><h4>Mar<small>Consumidor</small></h4><div class="it b"><i></i><span>Simulado Nacional 6–7/mar (caderno residência)</span></div><div class="it c"><i></i><span>Mentoria 8/mar</span></div><div class="it l"><i></i><span>Mês do Consumidor 9–15/mar</span></div></div><div class="mc"><h4>Abr</h4><div class="it b"><i></i><span>Lista de aviso dos editais USP e ENARE</span></div><div class="it c"><i></i><span>Aulão “como é a prova da USP”</span></div><div class="it r"><i></i><span>Preparatório pré-edital</span></div></div><div class="mc hot"><h4>Mai<small>Edital</small></h4><div class="it l"><i></i><span>Saída do edital USP · kit em 72h e live</span></div><div class="it b"><i></i><span>Simulado Nacional de Aniversário 29–30/mai</span></div></div><div class="mc hot"><h4>Jun<small>Edital</small></h4><div class="it l"><i></i><span>Saída do edital ENARE · kit em 72h e live</span></div><div class="it c"><i></i><span>Mentoria 5/jun</span></div><div class="it l"><i></i><span>Aniversário 6/6 com ENARE no centro</span></div></div></div>
+  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span><span class="num"></span></section>
 
-<section class="slide" data-cal="r" data-sem="2">
+<section class="slide">
   <div class="top"><span class="eyebrow" style="color:var(--resi)">Calendário 2 de 3 · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Residência <span class="sem">· 2º semestre</span></h2><p class="lead">Lançamento em janeiro e um ciclo por edital: ENARE, USP, UEL, SES-PE, SES-DF, RM2 e Unimontes.</p></div><div class="legend sm"></div></div>
-  <div class="cal in" style="--d:1"></div>
-  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span><span class="num"></span>
-</section>
+  <div class="calhead in"><div><h2>Residência <span class="sem">· 2º semestre</span></h2><p class="lead">Lançamento em janeiro, um Simulado Nacional por prova (ENARE, USP, UEL, SES) e a saída de cada edital como evento de vendas.</p></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="cal in" style="--d:1"><div class="mc hot"><h4>Jul<small>Black de Julho</small></h4><div class="it b"><i></i><span>Simulado Nacional ENARE 24–25/jul</span></div><div class="it c"><i></i><span>Mentoria 26/jul</span></div><div class="it l"><i></i><span>Black de Julho 27/jul–2/ago</span></div><div class="it r"><i></i><span>Revisão ENARE</span></div></div><div class="mc hot"><h4>Ago<small>Edital</small></h4><div class="it b"><i></i><span>Simulado Nacional USP sáb 14/ago</span></div><div class="it l"><i></i><span>Saída do edital UEL</span></div><div class="it r"><i></i><span>Revisão ENARE e USP</span></div></div><div class="mc hot"><h4>Set<small>Edital</small></h4><div class="it b"><i></i><span>Gabarito ENARE e USP ao vivo (base de 2028)</span></div><div class="it b"><i></i><span>Simulado Nacional UEL sáb 25/set</span></div><div class="it l"><i></i><span>Editais SES-PE e RM2</span></div></div><div class="mc hot"><h4>Out<small>Edital</small></h4><div class="it l"><i></i><span>Saída do edital SES-DF</span></div><div class="it b"><i></i><span>Gabarito UEL</span></div><div class="it l"><i></i><span>Black dos Alunos: residência para alunos de concursos</span></div><div class="it r"><i></i><span>Revisão UEL e SES-DF</span></div></div><div class="mc hot"><h4>Nov<small>Black</small></h4><div class="it b"><i></i><span>Simulado Nacional SES-PE e SES-DF sáb 6/nov</span></div><div class="it c"><i></i><span>Mentoria 22/nov</span></div><div class="it l"><i></i><span>Black 23–30/nov: ENARE 2028</span></div><div class="it l"><i></i><span>Edital Unimontes</span></div></div><div class="mc"><h4>Dez</h4><div class="it b"><i></i><span>Gabarito SES-PE e SES-DF</span></div><div class="it b"><i></i><span>Inscrições do lançamento 2028</span></div><div class="it r"><i></i><span>Revisão RM2</span></div></div></div>
+  <span class="foot">Datas de edital pelo calendário do CEO; um ou outro edital de residência pode mudar.</span><span class="num"></span></section>
 
-<section class="slide" data-cal="m" data-sem="1">
+<section class="slide">
   <div class="top"><span class="eyebrow" style="color:var(--mil)">Calendário 3 de 3 · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Militar <span class="sem">· 1º semestre</span></h2><p class="lead">Marinha, CADAR e EsFCEx: editais de janeiro a março, provas de maio a julho e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"></div></div>
-  <div class="cal in" style="--d:1"></div>
-  <span class="num"></span>
-</section>
+  <div class="calhead in"><div><h2>Militar <span class="sem">· 1º semestre</span></h2><p class="lead">Editais de janeiro a março, Simulados Nacionais Militar, Marinha + CADAR e EsFCEx, e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="cal in" style="--d:1"><div class="mc hot"><h4>Jan<small>Edital</small></h4><div class="it b"><i></i><span>Lista de aviso montada em dezembro</span></div><div class="it c"><i></i><span>Live “edital da Marinha comentado”</span></div><div class="it l"><i></i><span>Saída do edital Marinha</span></div></div><div class="mc hot"><h4>Fev<small>Edital</small></h4><div class="it b"><i></i><span>Inscrições do Simulado Nacional Militar a partir de 15/fev</span></div><div class="it c"><i></i><span>Live “edital do CADAR comentado”</span></div><div class="it l"><i></i><span>Saída do edital CADAR</span></div></div><div class="mc hot"><h4>Mar<small>Consumidor</small></h4><div class="it b"><i></i><span>Simulado Nacional Militar 6–7/mar</span></div><div class="it c"><i></i><span>Mentoria 8/mar</span></div><div class="it l"><i></i><span>Consumidor 9–15/mar</span></div><div class="it l"><i></i><span>Saída do edital EsFCEx</span></div></div><div class="mc"><h4>Abr</h4><div class="it b"><i></i><span>Simulado Nacional Marinha + CADAR sáb 24/abr</span></div><div class="it c"><i></i><span>Aulões de revisão</span></div><div class="it r"><i></i><span>Revisão Marinha e CADAR</span></div></div><div class="mc"><h4>Mai<small>Prova</small></h4><div class="it r"><i></i><span>Provas Marinha e CADAR · gabarito ao vivo</span></div><div class="it b"><i></i><span>Simulado Nacional de Aniversário 29–30/mai (caderno militar)</span></div></div><div class="mc hot"><h4>Jun<small>Aniversário</small></h4><div class="it c"><i></i><span>Mentoria 5/jun</span></div><div class="it l"><i></i><span>Aniversário 6/6</span></div><div class="it b"><i></i><span>Simulado Nacional EsFCEx sáb 19/jun</span></div><div class="it r"><i></i><span>Revisão EsFCEx</span></div></div></div>
+  <span class="num"></span></section>
 
-<section class="slide" data-cal="m" data-sem="2">
+<section class="slide">
   <div class="top"><span class="eyebrow" style="color:var(--mil)">Calendário 3 de 3 · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in"><div><h2>Militar <span class="sem">· 2º semestre</span></h2><p class="lead">Marinha, CADAR e EsFCEx: editais de janeiro a março, provas de maio a julho e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"></div></div>
-  <div class="cal in" style="--d:1"></div>
-  <span class="num"></span>
-</section>
+  <div class="calhead in"><div><h2>Militar <span class="sem">· 2º semestre</span></h2><p class="lead">Editais de janeiro a março, Simulados Nacionais Militar, Marinha + CADAR e EsFCEx, e o 2º semestre montando a base de 2028.</p></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="cal in" style="--d:1"><div class="mc hot"><h4>Jul<small>Black de Julho</small></h4><div class="it r"><i></i><span>Prova EsFCEx · gabarito ao vivo</span></div><div class="it b"><i></i><span>Simulado Nacional 24–25/jul (caderno militar)</span></div><div class="it c"><i></i><span>Mentoria 26/jul</span></div><div class="it l"><i></i><span>Black de Julho 27/jul–2/ago</span></div></div><div class="mc quiet"><h4>Ago<small>Base 2028</small></h4><div class="it b"><i></i><span>Lista de espera 2028 com provas de 2027 comentadas</span></div></div><div class="mc quiet"><h4>Set<small>Base 2028</small></h4><div class="it b"><i></i><span>Simulado Nacional 11–12/set (caderno militar)</span></div><div class="it c"><i></i><span>Aulão “como foram as provas de 2027”</span></div></div><div class="mc hot"><h4>Out<small>Black alunos</small></h4><div class="it c"><i></i><span>Mentoria dos alunos 18/out</span></div><div class="it l"><i></i><span>Black dos Alunos: militar para alunos de concursos</span></div></div><div class="mc hot"><h4>Nov<small>Black</small></h4><div class="it b"><i></i><span>Simulado Nacional 20–21/nov (caderno militar)</span></div><div class="it c"><i></i><span>Mentoria 22/nov</span></div><div class="it l"><i></i><span>Black: ciclo militar 2028</span></div></div><div class="mc"><h4>Dez</h4><div class="it b"><i></i><span>Lista de aviso do edital Marinha 2028</span></div><div class="it r"><i></i><span>Onboarding da Black</span></div></div></div>
+  <span class="num"></span></section>
 
-<section class="slide" data-uni="1">
+<section class="slide">
   <div class="top"><span class="eyebrow">Os três juntos · 1º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in" style="margin-bottom:14px"><div><h2>Calendário <em>unificado</em> <span class="sem">· 1º semestre</span></h2></div><div class="legend sm"></div></div>
-  <div class="uni in" style="--d:1"></div>
-  <span class="num"></span>
-</section>
+  <div class="calhead in" style="margin-bottom:12px"><div><h2>Calendário <em>unificado</em> <span class="sem">· 1º semestre</span></h2></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="uni in" style="--d:1"><span></span><span class="h">Jan</span><span class="h">Fev</span><span class="h">Mar</span><span class="h">Abr</span><span class="h">Mai</span><span class="h">Jun</span><span class="rl" style="color:var(--base-ink);font-size:20px">Aumento de base</span><div class="cell b" style="min-height:104px">Sim. Nacional Odon 9–10 · Residência 16–17</div><div class="cell q" style="min-height:104px">—</div><div class="cell b" style="min-height:104px">Sim. Nacional Militar 6–7</div><div class="cell b" style="min-height:104px">Imersão 10–11 · Marinha+CADAR 24</div><div class="cell b" style="min-height:104px">Sim. Nacional de Aniversário 29–30</div><div class="cell b" style="min-height:104px">Sim. Nacional EsFCEx 19</div><span class="rl" style="color:var(--capt-ink);font-size:20px">Mentoria</span><div class="cell c" style="min-height:72px">Mentoria dia 11 · 18</div><div class="cell q" style="min-height:72px">—</div><div class="cell c" style="min-height:72px">Mentoria dia 8</div><div class="cell c" style="min-height:72px">Mentoria dia 12</div><div class="cell q" style="min-height:72px">—</div><div class="cell c" style="min-height:72px">Mentoria dia 5</div><span class="rl" style="color:var(--pink-hi);font-size:20px">Evento de vendas</span><div class="cell l" style="min-height:104px">Maratona 12–18 · Residência 19–25</div><div class="cell q" style="min-height:104px">sem carrinho</div><div class="cell l" style="min-height:104px">Consumidor 9–15</div><div class="cell l" style="min-height:104px">Imersão 13–19</div><div class="cell q" style="min-height:104px">—</div><div class="cell l" style="min-height:104px">Aniversário 6/6</div><span class="rl" style="color:var(--resi);font-size:20px">Residência · editais</span><div class="cell r" style="min-height:104px">Provas SES-DF, RM2 e Unimontes</div><div class="cell q" style="min-height:104px">—</div><div class="cell q" style="min-height:104px">—</div><div class="cell r" style="min-height:104px">Pré-edital</div><div class="cell r" style="min-height:104px">Edital USP</div><div class="cell r" style="min-height:104px">Edital ENARE</div><span class="rl" style="color:var(--mil);font-size:20px">Militar · editais</span><div class="cell r" style="min-height:104px">Edital Marinha</div><div class="cell r" style="min-height:104px">Edital CADAR</div><div class="cell r" style="min-height:104px">Edital EsFCEx</div><div class="cell r" style="min-height:104px">Revisão</div><div class="cell r" style="min-height:104px">Provas Marinha e CADAR</div><div class="cell r" style="min-height:104px">Revisão EsFCEx</div></div>
+  <span class="num"></span></section>
 
-<section class="slide" data-uni="2">
+<section class="slide">
   <div class="top"><span class="eyebrow">Os três juntos · 2º semestre</span><img class="logo" src="logo-odon.png" alt=""></div>
-  <div class="calhead in" style="margin-bottom:14px"><div><h2>Calendário <em>unificado</em> <span class="sem">· 2º semestre</span></h2></div><div class="legend sm"></div></div>
-  <div class="uni in" style="--d:1"></div>
-  <span class="num"></span>
-</section>
+  <div class="calhead in" style="margin-bottom:12px"><div><h2>Calendário <em>unificado</em> <span class="sem">· 2º semestre</span></h2></div><div class="legend sm"><span><i style="background:var(--base)"></i>Aumento de base</span><span><i style="background:var(--capt)"></i>Mentoria</span><span><i style="background:var(--pink)"></i>Evento de vendas ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span></div></div>
+  <div class="uni in" style="--d:1"><span></span><span class="h">Jul</span><span class="h">Ago</span><span class="h">Set</span><span class="h">Out</span><span class="h">Nov</span><span class="h">Dez</span><span class="rl" style="color:var(--base-ink);font-size:20px">Aumento de base</span><div class="cell b" style="min-height:104px">Sim. Nacional ENARE 24–25</div><div class="cell b" style="min-height:104px">Sim. Nacional USP 14</div><div class="cell b" style="min-height:104px">Sim. Nacional Odon 11–12 · UEL 25</div><div class="cell b" style="min-height:104px">Simulado dos Alunos 16–17</div><div class="cell b" style="min-height:104px">SES 6 · Sim. Nacional Odon 20–21</div><div class="cell b" style="min-height:104px">Inscrições Maratona 2028</div><span class="rl" style="color:var(--capt-ink);font-size:20px">Mentoria</span><div class="cell c" style="min-height:72px">Mentoria dia 26</div><div class="cell q" style="min-height:72px">—</div><div class="cell c" style="min-height:72px">Mentoria dia 13</div><div class="cell c" style="min-height:72px">Mentoria dia 18</div><div class="cell c" style="min-height:72px">Mentoria dia 22</div><div class="cell q" style="min-height:72px">—</div><span class="rl" style="color:var(--pink-hi);font-size:20px">Evento de vendas</span><div class="cell l" style="min-height:104px">Black de Julho 27/7–2/8</div><div class="cell q" style="min-height:104px">—</div><div class="cell l" style="min-height:104px">Maratona 14–20</div><div class="cell l" style="min-height:104px">Black dos Alunos 19–25</div><div class="cell l" style="min-height:104px">Black Friday 23–30</div><div class="cell q" style="min-height:104px">—</div><span class="rl" style="color:var(--resi);font-size:20px">Residência · editais</span><div class="cell r" style="min-height:104px">Revisão ENARE</div><div class="cell r" style="min-height:104px">Edital UEL</div><div class="cell r" style="min-height:104px">Editais SES-PE e RM2 · provas ENARE e USP</div><div class="cell r" style="min-height:104px">Edital SES-DF · prova UEL</div><div class="cell r" style="min-height:104px">Edital Unimontes</div><div class="cell r" style="min-height:104px">Provas SES</div><span class="rl" style="color:var(--mil);font-size:20px">Militar · editais</span><div class="cell r" style="min-height:104px">Prova EsFCEx</div><div class="cell r" style="min-height:104px">Base 2028</div><div class="cell r" style="min-height:104px">Base 2028</div><div class="cell r" style="min-height:104px">Base 2028</div><div class="cell r" style="min-height:104px">Base 2028</div><div class="cell r" style="min-height:104px">Lista Marinha 2028</div></div>
+  <span class="num"></span></section>
 
 <section class="slide cover">
   <div class="ring"></div><div class="ring r2"></div>
@@ -253,88 +261,13 @@ tr.hl td{background:rgba(238,42,123,.08)}
     <span class="eyebrow in">Calendário completo</span>
     <h1 class="in" style="--d:1;font-size:88px">Bora para <em>2027</em></h1>
     <p class="lead in" style="--d:2">Detalhe por frente e mês a mês em<br><b>mkt.odonconcursospage.com/lp/interno/calendario-2027</b></p>
-  </div>
-  <span class="num">07</span>
-</section>
-
+  </div><span class="num"></span></section>
 </div></div>
 <div id="nav"><button id="prev" aria-label="Slide anterior">‹</button><button id="next" aria-label="Próximo slide">›</button><button id="fs" aria-label="Tela cheia">⤢</button></div>
 <div id="prog"></div>
-
 <script>
 (function(){
-  var MES=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
-  /* cada mês: [tag, itens[[tipo,texto]]]; tipo b=base c=captação l=lançamento/edital r=revisão */
-  var CAL={
-    c:[
-      ["lançamento",[["b","Conteúdo “concursos 2027” (desde dez)"],["c","Inscrições 14/dez–8/jan · Simulado Nacional 9–10/jan · mentoria 11/jan"],["l","Maratona Odon · carrinho 12–18/jan"]]],
-      ["sem carrinho",[["b","Isca de edital com verba baixa"],["c","Lista VIP do Consumidor a partir de 15/fev"],["r","Ativação dos alunos de janeiro"]]],
-      ["lançamento",[["b","Remarketing de quem não comprou"],["c","Grupo VIP 1–9/mar"],["l","Mês do Consumidor 10–17/mar"]]],
-      ["lançamento",[["b","Inscrições 29/mar–12/abr"],["c","Imersão Odon 13–15/abr"],["l","Carrinho da imersão 15–20/abr"]]],
-      ["simulado nacional",[["b","Simulado Nacional Odon #2 · sáb 15/mai"],["c","Lista do aniversário a partir de 17/mai"],["r","Perpétuo · Mentoria turma 1"]]],
-      ["lançamento",[["b","Campanha de marca do aniversário"],["c","Live de aniversário dom 6/6"],["l","Aniversário Odon 6–13/jun"]]],
-      ["black de julho",[["b","Inscrições do desafio até 4/jul"],["c","Desafio 21 dias 5–25/jul"],["l","Black de Julho 26–31/jul"]]],
-      ["simulado nacional",[["b","Simulado Nacional Odon #3 · sáb 21/ago"],["c","Correção ao vivo seg 23/ago"],["r","Perpétuo · Mentoria turma 2"]]],
-      ["lançamento",[["b","Inscrições 30/ago–12/set"],["c","Imersão Odon 13–15/set"],["l","Carrinho da imersão 15–20/set"]]],
-      ["black alunos",[["b","Ativação da base 21/set–10/out"],["c","Aviso exclusivo aos alunos 11–18/out"],["l","Black dos Alunos 19–25/out"]]],
-      ["black",[["b","Imersão #2 e Dia do Dentista"],["c","Lista VIP 26/out–21/nov · esquenta 15–21"],["l","Black Friday 23–30/nov"]]],
-      ["",[["b","Conteúdo “concursos 2028”"],["c","Lista de jan/2028 a partir de 14/dez"],["r","Onboarding da Black"]]]
-    ],
-    r:[
-      ["lançamento",[["b","Gabaritos SES-DF, RM2 e Unimontes"],["c","Captação 4–15 · aulas 16–18/jan"],["l","Lançamento de residência 19–25/jan"]]],
-      ["sem carrinho",[["b","Gabarito RM2 · provas antigas comentadas"],["c","Lista VIP do Consumidor"],["r","Ativação dos alunos de janeiro"]]],
-      ["lançamento",[["b","Iscas ENARE e USP"],["c","Grupo VIP"],["l","Mês do Consumidor 10–17/mar"]]],
-      ["",[["b","Lista de aviso dos editais USP e ENARE"],["c","Aulão “como é a prova da USP”"],["r","Preparatório pré-edital"]]],
-      ["edital",[["b","Simulado Nacional #2 · caderno residência"],["c","Live “edital da USP comentado”"],["l","Saída do edital USP"]]],
-      ["edital",[["b","Campanha de marca do aniversário"],["c","Live “edital do ENARE”"],["l","Edital ENARE + Aniversário 6–13/jun"]]],
-      ["black de julho",[["b","Captação UEL, SES-PE e SES-DF"],["c","Aulões de revisão ENARE"],["l","Black de Julho 26–31/jul"],["r","Revisão ENARE"]]],
-      ["edital",[["b","Simulado Nacional #3 · caderno residência"],["c","Simulado ENARE + USP sáb 14/ago"],["l","Saída do edital UEL"],["r","Revisão ENARE e USP"]]],
-      ["edital",[["b","Gabarito ENARE e USP (base 2028)"],["c","Simulado UEL sáb 25/set"],["l","Editais SES-PE e RM2"]]],
-      ["edital",[["b","Gabarito UEL"],["c","Live “edital SES-DF”"],["l","Saída do edital SES-DF"],["r","Revisão UEL e SES-DF"]]],
-      ["black",[["b","Simulado SES-PE + SES-DF sáb 6/nov"],["c","Esquenta da Black"],["l","Black: ENARE 2028 · edital Unimontes"]]],
-      ["",[["b","Gabarito SES-PE e SES-DF"],["c","Captação do lançamento de 2028"],["r","Revisão RM2"]]]
-    ],
-    m:[
-      ["edital",[["b","Lista de aviso montada em dezembro"],["c","Live “edital da Marinha”"],["l","Saída do edital Marinha"]]],
-      ["edital",[["b","Captação CADAR e Exército"],["c","Live “edital do CADAR”"],["l","Saída do edital CADAR"]]],
-      ["edital",[["b","Lista VIP do Consumidor"],["c","Live “edital do EsFCEx”"],["l","Edital EsFCEx + Consumidor 10–17/mar"]]],
-      ["",[["b","Inscrições do simulado"],["c","Simulado Marinha + CADAR sáb 24/abr"],["r","Revisão Marinha e CADAR"]]],
-      ["prova",[["b","Simulado Nacional #2 · gabaritos Marinha e CADAR"],["c","Aulões de revisão"],["r","Revisão final"]]],
-      ["",[["b","Inscrições do simulado EsFCEx"],["c","Simulado EsFCEx sáb 19/jun"],["l","Aniversário Odon 6–13/jun"],["r","Revisão EsFCEx"]]],
-      ["prova",[["b","Gabarito EsFCEx"],["l","Black de Julho 26–31/jul"],["r","Revisão final EsFCEx"]]],
-      ["base 2028",[["b","Simulado Nacional #3 · caderno militar"],["c","Nutrição da lista"]]],
-      ["base 2028",[["b","Lista de espera 2028"],["c","Aulão “como foram as provas de 2027”"]]],
-      ["black alunos",[["b","Lista de espera 2028"],["c","Aviso exclusivo à base"],["l","Black dos Alunos: militar para alunos"]]],
-      ["black",[["b","Lista VIP da Black"],["c","Esquenta 15–21/nov"],["l","Black: ciclo militar 2028"]]],
-      ["",[["b","Lista de aviso do edital Marinha 2028"],["c","Onboarding da Black"]]]
-    ]
-  };
-  var QUIET={c:[1],r:[1],m:[7,8]};
-  var LEG='<span><i style="background:var(--base)"></i>Base</span><span><i style="background:var(--capt)"></i>Captação</span><span><i style="background:var(--pink)"></i>Lançamento ou edital</span><span><i style="background:var(--rev)"></i>Revisão ou perpétuo</span>';
-  document.querySelectorAll(".legend.sm").forEach(function(l){l.innerHTML=LEG});
-  document.querySelectorAll("[data-cal]").forEach(function(sl){
-    var k=sl.getAttribute("data-cal"),off=sl.getAttribute("data-sem")==="2"?6:0;
-    sl.querySelector(".cal").innerHTML=CAL[k].slice(off,off+6).map(function(m,j){var i=j+off;
-      var hot=m[1].some(function(x){return x[0]==="l"});
-      return '<div class="mc'+(hot?" hot":"")+(QUIET[k].indexOf(i)>-1?" quiet":"")+'"><h4>'+MES[i]+(m[0]?"<small>"+m[0]+"</small>":"")+"</h4>"+m[1].map(function(x){return '<div class="it '+x[0]+'"><i></i><span>'+x[1]+"</span></div>"}).join("")+"</div>";
-    }).join("");
-  });
-  /* unificado */
-  var U={
-    "Lançamentos":[["l","Maratona 12–18 · Residência 19–25"],["q","—"],["l","Consumidor 10–17"],["l","Imersão #1 15–20"],["b","Simulado Nacional #2 15/5"],["l","Aniversário 6/6"],["l","Black de Julho 26–31"],["b","Simulado Nacional #3 21/8"],["l","Imersão #2 15–20"],["l","Black alunos 19–25"],["l","Black 23–30"],["q","—"]],
-    "Concursos":[["l","Maratona Odon 12–18"],["c","Lista VIP · sem carrinho"],["l","Consumidor"],["l","Imersão #1"],["b","Simulado Nacional #2 · 15/5"],["l","Aniversário"],["c","Desafio → Black de Julho"],["b","Simulado Nacional #3 · 21/8"],["l","Imersão #2"],["l","Black alunos"],["l","Black"],["b","Lista 2028"]],
-    "Residência":[["l","Lançamento 19–25"],["b","Base · gabarito RM2"],["l","Consumidor"],["b","Pré-edital USP e ENARE"],["l","Edital USP · Sim. Nacional #2"],["l","Edital ENARE + aniv."],["l","Black de Julho · revisão ENARE"],["l","Edital UEL · simulado 14/8"],["l","SES-PE e RM2 · simulado 25/9"],["l","Edital SES-DF"],["l","Black · Unimontes · simulado 6/11"],["r","Provas SES"]],
-    "Militar":[["l","Edital Marinha"],["l","Edital CADAR"],["l","Edital EsFCEx + Consumidor"],["c","Simulado 24/4"],["b","Sim. Nacional #2 · provas Marinha e CADAR"],["c","Simulado EsFCEx · aniv."],["l","Black de Julho · prova EsFCEx"],["b","Sim. Nacional #3 · base 2028"],["b","Base 2028"],["l","Black alunos"],["l","Black"],["b","Lista Marinha 2028"]]
-  };
-  var COR={"Lançamentos":"var(--pink-hi)","Concursos":"var(--conc)","Residência":"var(--resi)","Militar":"var(--mil)"};
-  document.querySelectorAll("[data-uni]").forEach(function(sl){
-    var off=sl.getAttribute("data-uni")==="2"?6:0;
-    var h='<span></span>'+MES.slice(off,off+6).map(function(m){return '<span class="h">'+m+"</span>"}).join("");
-    Object.keys(U).forEach(function(k){h+='<span class="rl" style="color:'+COR[k]+'">'+k+"</span>"+U[k].slice(off,off+6).map(function(c){return '<div class="cell '+c[0]+'"'+(k==="Lançamentos"?' style="min-height:90px"':"")+">"+c[1]+"</div>"}).join("")});
-    sl.querySelector(".uni").innerHTML=h;
-  });
   document.querySelectorAll(".slide .num").forEach(function(n,i){n.textContent=String(i+1).padStart(2,"0")});
-
   var S=[].slice.call(document.querySelectorAll(".slide")),cur=0,st=document.getElementById("stage");
   function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform="translate("+((innerWidth-1600*k)/2)+"px,"+((innerHeight-900*k)/2)+"px) scale("+k+")"}
   function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,j){s.classList.toggle("active",j===cur)});document.getElementById("prog").style.width=((cur+1)/S.length*100)+"%";if(location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1))}
