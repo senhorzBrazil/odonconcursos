@@ -103,9 +103,9 @@ fbq('track', 'PageView');
 <body>
 
 <!-- ================= TIMER FIXO ================= -->
-<div class="tf" role="timer" aria-label="Tempo até a prova de Guaratinguetá">
+<div class="tf" role="timer" aria-label="Tempo até o fim da condição especial, sexta-feira às 23h59">
   <div class="wrap">
-    <span class="tf-k"><span class="blink"></span><span class="hide-sm">Prova de Guaratinguetá em</span><span class="show-sm">Prova em</span></span>
+    <span class="tf-k"><span class="blink"></span><span class="hide-sm">Condição especial termina em</span><span class="show-sm">Termina em</span></span>
     <div class="tf-cd">
       <span><b data-cd="d">—</b><i>dias</i></span>
       <span><b data-cd="h">—</b><i>h</i></span>
@@ -757,14 +757,14 @@ document.addEventListener('click', e => {
     <button class="pc-close" type="button" aria-label="Fechar">×</button>
     <div class="pc-header">
       <h3 class="pc-title" id="pcTitle">Falta pouco para garantir sua vaga</h3>
-      <p class="pc-sub" id="pcSub">Preencha seus dados para seguir para o checkout do preparatório.</p>
+      <p class="pc-sub" id="pcSub">Preencha seus dados e fale com a nossa equipe no WhatsApp para garantir sua vaga.</p>
     </div>
     <form id="pcForm">
       <input type="text"  name="nome"     placeholder="Nome completo" required autocomplete="name">
       <input type="email" name="email"    placeholder="Seu melhor e-mail" required autocomplete="email">
       <input type="tel"   name="telefone" placeholder="(DDD) 9 9999-9999" required inputmode="numeric" maxlength="16" autocomplete="tel">
-      <button type="submit" class="btn btn-bronze btn-lg btn-block" id="pcBtn">Ir para o checkout <span class="arrow">→</span></button>
-      <p class="pc-note">Pagamento feito no site oficial da OdonConcursos.</p>
+      <button type="submit" class="btn btn-bronze btn-lg btn-block" id="pcBtn">Falar com a equipe <span class="arrow">→</span></button>
+      <p class="pc-note">Atendimento pelo WhatsApp oficial da OdonConcursos.</p>
     </form>
     <div class="pc-ok">
       <p class="pc-sub" id="pcOkTxt"></p>
@@ -811,8 +811,17 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (n, dec = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
 /* ---------- Relógio ---------- */
+function proximaSexta() {
+  const agora = Date.now(), H3 = 3 * 36e5;
+  const br = new Date(agora - H3);
+  const ate = (5 - br.getUTCDay() + 7) % 7;
+  let alvo = Date.UTC(br.getUTCFullYear(), br.getUTCMonth(), br.getUTCDate() + ate, 23, 59, 59) + H3;
+  if (alvo <= agora) alvo += 7 * 864e5;
+  return new Date(alvo);
+}
 function tick() {
-  const diff = Math.max(0, CFG.prova - new Date());
+  const diffProva = Math.max(0, CFG.prova - new Date());
+  const diff = Math.max(0, proximaSexta() - new Date());
   const v = { d: Math.floor(diff / DAY), h: pad(Math.floor(diff / 36e5) % 24), m: pad(Math.floor(diff / 6e4) % 60), s: pad(Math.floor(diff / 1e3) % 60) };
   document.querySelectorAll('[data-cd]').forEach(el => {
     const val = String(v[el.dataset.cd]);
@@ -821,7 +830,7 @@ function tick() {
       if (!reduced) { el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); }
     }
   });
-  document.querySelectorAll('[data-semanas]').forEach(el => el.textContent = Math.floor(diff / (7 * DAY)));
+  document.querySelectorAll('[data-semanas]').forEach(el => el.textContent = Math.floor(diffProva / (7 * DAY)));
 }
 
 /* ---------- Linha do tempo ---------- */
@@ -974,8 +983,8 @@ form.addEventListener('submit', async e => {
   if (oferta.url) {
     const qs = location.search.replace(/^\?/, '');
     destino = qs ? oferta.url + '&' + qs : oferta.url;
-    txt = 'Pronto! Estamos te levando para o checkout do preparatório.';
-    rotulo = 'Ir para o checkout';
+    txt = 'Pronto! Estamos te levando para o WhatsApp da nossa equipe.';
+    rotulo = 'Abrir o WhatsApp';
   } else {
     const msg = 'Vi a página do preparatório de Guaratinguetá (Dentista) e gostaria de saber mais. Poderia me ajudar? Sou ' + nome;
     destino = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg);
