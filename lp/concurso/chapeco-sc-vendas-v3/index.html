@@ -51,6 +51,11 @@ fbq('track', 'PageView');
 .obj-grid figcaption b { display: block; font-size: 15px; color: #fff; }
 .obj-grid figcaption em { display: block; font-style: normal; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ff5c9d; margin-top: 2px; }
 @media (max-width: 860px) { .obj { grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; } .obj-txt { justify-items: center; text-align: center; } .obj-grid { gap: 10px; } }
+.n-val .cr-tag { display: inline-block; vertical-align: middle; margin-left: .22em; padding: .14em .42em .16em; border-radius: 12px; background: #ee2a7b; color: #fff; font-family: var(--f-body); font-size: .3em; font-weight: 800; letter-spacing: 0; line-height: 1.15; text-align: left; box-shadow: 0 0 24px rgba(238,42,123,.45); }
+.n-val .cr-tag small { display: block; font-size: .5em; font-weight: 700; opacity: .9; }
+.hs-num .cr-mini { font-size: .62em; padding: .1em .4em; margin-left: .3em; border-radius: 8px; background: #ee2a7b; color: #fff; vertical-align: middle; }
+.cr-note { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(238,42,123,.14); border: 1px solid rgba(238,42,123,.45); color: #fff; font-size: 14px; line-height: 1.45; }
+.cr-note b { color: #ff9cc0; }
 </style>
 </head>
 
@@ -103,7 +108,7 @@ fbq('track', 'PageView');
   <div class="hero-strip">
     <div class="wrap">
       <ul>
-        <li><div class="hs-num b">31</div><div class="hs-lbl">vagas para Cirurgião Dentista, mais cadastro reserva</div></li>
+        <li><div class="hs-num b">31<span class="cr-mini">+ CR</span></div><div class="hs-lbl">vagas imediatas para Cirurgião Dentista + cadastro reserva</div></li>
         <li><div class="hs-num">R$ 5.258,17</div><div class="hs-lbl">por 20 horas semanais</div></li>
         <li><div class="hs-num">14/02/2027</div><div class="hs-lbl">dia da prova</div></li>
         <li><div class="hs-num b">52 de 100</div><div class="hs-lbl">pontos são de Conhecimentos Específicos</div></li>
@@ -299,16 +304,16 @@ fbq('track', 'PageView');
 
     <div class="nums stagger">
       <div class="num-card big rv">
-        <div class="n-lbl">Vagas · Cirurgião Dentista</div>
-        <div class="n-val" data-count="31">31</div>
-        <p class="n-txt">mais cadastro reserva</p>
+        <div class="n-lbl">Vagas imediatas · Cirurgião Dentista</div>
+        <div class="n-val"><span data-count="31">31</span><span class="cr-tag">+ cadastro<br>reserva</span></div>
+        <p class="n-txt cr-note"><b>Cadastro reserva:</b> quem passa e não entra nas 31 vagas imediatas fica na lista e pode ser chamado durante a validade do concurso, de 2 anos, prorrogável por mais 2.</p>
         <div class="vagas-split" aria-hidden="true">
           <span style="flex:29;background:#ee2a7b" title="Ampla concorrência"></span>
           <span style="flex:2;background:#6b7bff" title="Pessoas com deficiência"></span>
         </div>
         <div class="vagas-legend">
-          <span><i style="background:#ee2a7b"></i>Ampla concorrência 29</span>
-          <span><i style="background:#6b7bff"></i>PcD 2</span>
+          <span><i style="background:#ee2a7b"></i>Ampla concorrência 29 + CR</span>
+          <span><i style="background:#6b7bff"></i>PcD 2 + CR</span>
         </div>
       </div>
 
