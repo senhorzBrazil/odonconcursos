@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#060a18" />
+  <meta name="robots" content="noindex" />
+  <title>Página não encontrada · OdonConcursos</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1038030425232337');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root, html, body { color-scheme: light only; }
+    :root {
+      --bg: #060a18; --bg-card: #0e1838;
+      --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.16);
+      --text-mute: #9aa3bf; --text-dim: #6b7395;
+      --pink: #e91e8c; --pink-2: #f0309a; --pink-soft: #f472b6;
+      --sans: 'Roboto', system-ui, -apple-system, sans-serif;
+      --display: 'Roboto Slab', Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      font-family: var(--sans); background: var(--bg); color: #fff;
+      min-height: 100vh; display: flex; flex-direction: column;
+      overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    .header { border-bottom: 1px solid var(--line); padding: 14px 16px; display: flex; justify-content: center; }
+    .header img { height: 34px; filter: brightness(0) invert(1); }
+
+    main { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 16px 56px; overflow: hidden; }
+    main::before {
+      content: ""; position: absolute; left: 50%; top: -160px; transform: translateX(-50%);
+      width: 760px; height: 520px; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(233,30,140,.26), rgba(233,30,140,0));
+      animation: pulse 5s ease-in-out infinite; pointer-events: none;
+    }
+    .box { position: relative; width: 100%; max-width: 520px; text-align: center; }
+    .code {
+      font-family: var(--display); font-weight: 800; font-size: clamp(88px, 26vw, 132px); line-height: 1; letter-spacing: -.04em;
+      background: linear-gradient(92deg, var(--pink) 18%, var(--pink-soft) 80%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h1 { font-family: var(--display); font-weight: 800; font-size: clamp(26px, 7vw, 34px); line-height: 1.15; letter-spacing: -.02em; margin-top: 10px; }
+    .lead { color: var(--text-mute); font-size: 16px; line-height: 1.6; margin: 12px auto 30px; max-width: 420px; }
+
+    .list { display: grid; gap: 13px; text-align: left; }
+    .lk {
+      position: relative; display: flex; align-items: center; gap: 14px;
+      min-height: 72px; padding: 12px 18px 12px 14px; border-radius: 999px;
+      text-decoration: none; color: #fff; overflow: hidden;
+      background: var(--bg-card); border: 1px solid var(--line-strong);
+      box-shadow: 0 14px 34px rgba(0,0,0,.35);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .lk:hover, .lk:focus-visible { transform: translateY(-2px); border-color: rgba(233,30,140,.6); outline: none; }
+    .ic { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255,255,255,.08); border: 1px solid var(--line-strong); position: relative; z-index: 2; }
+    .ic svg { width: 21px; height: 21px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .tx { flex: 1; min-width: 0; position: relative; z-index: 2; }
+    .tx strong { display: block; font-family: var(--display); font-weight: 800; font-size: 17.5px; line-height: 1.15; }
+    .tx span { display: block; margin-top: 3px; font-size: 13px; color: #c7cee0; }
+    .go { flex: 0 0 18px; width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; position: relative; z-index: 2; }
+
+    .lk.destaque {
+      border-color: var(--pink);
+      background: radial-gradient(60% 120% at 50% 0%, var(--pink) 0, var(--pink-2) 100%);
+      box-shadow: 0 0 20px rgba(233,30,140,.5), 0 0 44px rgba(240,48,154,.32);
+    }
+    .lk.destaque::before {
+      content: ''; position: absolute; bottom: 0; width: 90px; height: 160%;
+      background: linear-gradient(10deg, #ffd9ec 12.81%, rgba(255,217,236,0) 66.66%);
+      transform: translateX(-50%) skew(-25deg); filter: blur(4px);
+      animation: shine 3s ease-in-out infinite; pointer-events: none;
+    }
+    .lk.destaque .ic { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.45); }
+    .lk.destaque .tx span { color: #ffe3f1; }
+    .lk.wa .ic { background: rgba(37,211,102,.14); border-color: rgba(37,211,102,.5); }
+    .lk.wa .ic svg { stroke: #25d366; }
+    .lk.wa:hover, .lk.wa:focus-visible { border-color: rgba(37,211,102,.6); }
+
+    .back { display: inline-block; margin-top: 24px; color: var(--text-mute); font-size: 14px; background: none; border: 0; cursor: pointer; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .back:hover { color: #fff; }
+
+    .foot { border-top: 1px solid var(--line); padding: 24px 16px 30px; text-align: center; color: var(--text-dim); font-size: 12.5px; }
+    .foot a { color: var(--text-mute); }
+
+    @keyframes pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes shine { 0%, 100% { left: -10%; opacity: 0; } 10% { opacity: 1; } 50% { left: 110%; opacity: 1; } 51% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { main::before, .lk.destaque::before { animation: none; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/links/"><img src="https://odonconcursos.com.br/assets/img/logo.png" alt="OdonConcursos" /></a>
+  </header>
+
+  <main>
+    <div class="box">
+      <div class="code">404</div>
+      <h1>Essa página não existe</h1>
+      <p class="lead">O link pode ter mudado ou saído do ar. Escolha um dos caminhos abaixo para continuar.</p>
+
+      <div class="list">
+        <a class="lk destaque" data-nome="404 · Concurseiro PRO" href="/comercial/">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
+          <span class="tx"><strong>Concurseiro PRO</strong><span>Um só preparatório para todos os concursos</span></span>
+          <svg class="go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="lk" data-nome="404 · Ver concursos" href="/links/">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <span class="tx"><strong>Ver preparatórios abertos</strong><span>PM PE, PM BA, TRT 8 e outros concursos</span></span>
+          <svg class="go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="lk wa" data-nome="404 · Fale com o Comercial" target="_blank" rel="noopener" href="https://wa.me/5519994565534?text=Ol%C3%A1!%20Cheguei%20numa%20p%C3%A1gina%20da%20Odon%20que%20n%C3%A3o%20abriu%20e%20quero%20falar%20com%20o%20comercial.">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
+          <span class="tx"><strong>Fale com o Comercial</strong><span>Tire suas dúvidas pelo WhatsApp</span></span>
+          <svg class="go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <button class="back" type="button" onclick="history.length > 1 ? history.back() : location.assign('/links/')">Voltar para a página anterior</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    © OdonConcursos · <a href="https://odonconcursos.com.br" target="_blank" rel="noopener">odonconcursos.com.br</a>
+  </footer>
+
+  <script>
+    // Repassa UTMs da URL quebrada para os links internos e registra o clique no pixel.
+    const qs = location.search;
+    document.querySelectorAll('.lk').forEach((a) => {
+      const h = a.getAttribute('href');
+      if (h.startsWith('/') && qs) a.href = h + qs;
+      a.addEventListener('click', () => { if (window.fbq) fbq('trackCustom', 'LinkClick', { content_name: a.dataset.nome }); });
+    });
+  </script>
+</body>
+</html>
