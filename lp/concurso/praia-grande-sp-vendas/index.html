@@ -51,6 +51,37 @@ fbq('track', 'PageView');
 .obj-grid figcaption b { display: block; font-size: 15px; color: #fff; }
 .obj-grid figcaption em { display: block; font-style: normal; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ff5c9d; margin-top: 2px; }
 @media (max-width: 860px) { .obj { grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; } .obj-txt { justify-items: center; text-align: center; } .obj-grid { gap: 10px; } }
+/* OBJECOES:CSS */
+.ob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 8px; }
+.ob-vid { margin: 0; border-radius: 20px; overflow: hidden; background: #101014; border: 1px solid rgba(238,42,123,.28); display: flex; flex-direction: column; min-width: 0; }
+.ob-vid .ob-frame { position: relative; aspect-ratio: 9 / 13; background: #000; }
+.ob-vid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ob-badge { position: absolute; left: 12px; top: 12px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: #ee2a7b; color: #fff; font: 800 13px/1.1 var(--f-body); letter-spacing: .01em; box-shadow: 0 6px 20px rgba(238,42,123,.45); pointer-events: none; }
+.ob-vid figcaption { padding: 16px 18px 20px; color: #d9d6e0; font-size: 14.5px; line-height: 1.5; }
+.ob-vid figcaption b { display: block; color: #fff; font-size: 17px; margin-bottom: 2px; }
+.ob-vid figcaption em { display: block; font-style: normal; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #ff5c9d; margin-bottom: 8px; }
+.ob-vid figcaption q { display: block; margin-top: 8px; color: #fff; font-style: italic; }
+.ob-stat { border-radius: 20px; padding: 28px 26px; background: radial-gradient(120% 80% at 100% 0%, rgba(238,42,123,.35), transparent 60%), #101014; border: 1px solid rgba(238,42,123,.4); display: flex; flex-direction: column; gap: 14px; color: #d9d6e0; }
+.ob-stat .ob-big { font-family: var(--f-display); font-size: clamp(48px, 6vw, 72px); line-height: .95; color: #fff; }
+.ob-stat .ob-big small { display: block; font-family: var(--f-body); font-size: 15px; font-weight: 700; color: #ff9cc0; margin-top: 8px; letter-spacing: 0; }
+.ob-stat p { margin: 0; font-size: 15px; line-height: 1.6; }
+.ob-week { display: grid; gap: 6px; margin-top: 4px; }
+.ob-week span { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,.05); font-size: 13px; }
+.ob-week span b { color: #ff9cc0; font-weight: 700; }
+.ob-stat .btn { margin-top: auto; align-self: flex-start; }
+.ob-regua { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 6px 0 28px; }
+.ob-r { position: relative; padding: 16px 14px 14px; border-radius: 16px; background: #fff; border: 1px solid rgba(238,42,123,.25); box-shadow: 0 8px 24px rgba(20,10,30,.06); }
+.ob-r .ob-t { display: block; font-family: var(--f-body); font-weight: 800; font-size: 19px; line-height: 1.1; letter-spacing: -.01em; color: #ee2a7b; margin-bottom: 8px; }
+.ob-r b { display: block; font-size: 15px; color: #14121a; }
+.ob-r span { display: block; font-size: 13px; line-height: 1.4; color: #5d5866; margin-top: 2px; }
+.ob-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.ob-paper .ob-vid { background: #14121a; }
+.ob-close { margin: 30px auto 0; max-width: 680px; text-align: center; font-size: 18px; line-height: 1.55; color: #2a2631; }
+.ob-close b { color: #ee2a7b; }
+@media (max-width: 960px) { .ob-regua { grid-template-columns: repeat(3, 1fr); } .ob-grid4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .ob-grid { grid-template-columns: 1fr; } .ob-vid .ob-frame { aspect-ratio: 9 / 12; } }
+@media (max-width: 560px) { .ob-regua { grid-template-columns: repeat(2, 1fr); } .ob-grid4 { gap: 10px; } .ob-vid figcaption { padding: 12px 12px 14px; font-size: 13px; } .ob-vid figcaption b { font-size: 15px; } }
+/* /OBJECOES:CSS */
 </style>
 </head>
 
@@ -505,6 +536,79 @@ fbq('track', 'PageView');
     <div class="cta-row rv"><a href="#oferta" class="btn btn-bronze btn-lg">Quero o preparatório <span class="arrow">→</span></a></div>
   </div>
 </section>
+
+
+<!-- OBJECOES:INI -->
+<!-- ================= OBJEÇÃO: FALTA DE TEMPO ================= -->
+<section class="sec sec-dark" id="sem-tempo">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="tag">Sem tempo para estudar?</span>
+      <h2 class="display h2">Eles também não tinham. <span class="hl">E passaram.</span></h2>
+      <p class="lead">Quem estuda com a Odon quase sempre trabalha, atende no consultório ou cuida da família. Por isso o cronograma é montado pelo professor para as horas que você tem na semana, a partir de 1 a 2 horas por dia.</p>
+    </div>
+    <div class="ob-grid rv">
+        <figure class="ob-vid">
+          <div class="ob-frame"><span class="ob-badge">2 horas por dia</span><video controls preload="none" playsinline poster="/lp/concurso/praia-grande-sp-vendas/obj-cinthia.jpg" src="/apresentacao/black-nao-alunos/videos/cinthia.mp4" aria-label="Depoimento de Cinthia"></video></div>
+          <figcaption><em>Aprovada na SMS de Belo Horizonte</em><b>Cinthia</b>Mãe de um filho especial, estudava 2 horas por dia e foi aprovada em 8 meses.<q>Só falta sentar na cadeira e estudar por você.</q></figcaption>
+        </figure>
+        <figure class="ob-vid">
+          <div class="ob-frame"><span class="ob-badge">Trabalhava de garçom</span><video controls preload="none" playsinline poster="/lp/concurso/praia-grande-sp-vendas/obj-natan.jpg" src="/apresentacao/black-nao-alunos/videos/natan.mp4" aria-label="Depoimento de Natan"></video></div>
+          <figcaption><em>3 cargos em Uberaba (AOCP) e Veríssimo-MG</em><b>Natan</b>Conciliou o trabalho com o estudo e foi aprovado em 5 meses.</figcaption>
+        </figure>
+      <div class="ob-stat">
+        <div class="ob-big">1 a 2h<small>por dia já entram no cronograma</small></div>
+        <p>O professor parte das horas que sobram na sua semana e coloca nelas o que mais vale na prova. Você não precisa largar o consultório.</p>
+        <div class="ob-week" aria-hidden="true">
+          <span>Segunda · antes do consultório <b>1h</b></span>
+          <span>Quarta · depois do atendimento <b>1h30</b></span>
+          <span>Sábado · revisão e questões <b>2h</b></span>
+        </div>
+        <a href="#oferta" class="btn btn-bronze btn-lg">Quero meu cronograma <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJEÇÃO: PRECISA DE ANOS ================= -->
+<section class="sec sec-paper ob-paper" id="pouco-tempo">
+  <div class="wrap">
+    <div class="head center rv">
+      <span class="tag">Acha que precisa de anos de estudo?</span>
+      <h2 class="display h2">Aprovados em <span class="hl">semanas, não anos.</span></h2>
+      <p class="lead">Quem estuda o que a banca cobra, na ordem certa, chega pronto bem antes do que imagina. Veja quanto tempo de estudo cada um levou até a aprovação.</p>
+    </div>
+    <div class="ob-regua rv stagger">
+      <div class="ob-r"><span class="ob-t">menos de 1 mês</span><b>Rômulo</b><span>Aprovado em Itaquaquecetuba-SP</span></div>
+      <div class="ob-r"><span class="ob-t">1 mês</span><b>Yasmim</b><span>Ribeirão das Neves-MG e objetiva da PMMG</span></div>
+      <div class="ob-r"><span class="ob-t">menos de 2 meses</span><b>Paula</b><span>Aprovada em dois concursos</span></div>
+      <div class="ob-r"><span class="ob-t">2 meses</span><b>Anabelle</b><span>1º lugar no TRF 6 e na PMMG</span></div>
+      <div class="ob-r"><span class="ob-t">menos de 4 meses</span><b>Leonardo</b><span>1º lugar em Coronel Murta-MG</span></div>
+      <div class="ob-r"><span class="ob-t">5 meses</span><b>Bárbara</b><span>1º lugar na EBSERH</span></div>
+    </div>
+    <div class="ob-grid4 rv">
+        <figure class="ob-vid">
+          <div class="ob-frame"><span class="ob-badge">1 mês</span><video controls preload="none" playsinline poster="/lp/concurso/praia-grande-sp-vendas/obj-yasmim.jpg" src="/apresentacao/black-nao-alunos/videos/yasmim.mp4" aria-label="Depoimento de Yasmim"></video></div>
+          <figcaption><em>Ribeirão das Neves-MG e PMMG</em><b>Yasmim</b>Aprovada com 1 mês de estudo e gabaritou Odontologia.<q>Parece que eles conheciam a prova.</q></figcaption>
+        </figure>
+        <figure class="ob-vid">
+          <div class="ob-frame"><span class="ob-badge">2 meses</span><video controls preload="none" playsinline poster="/lp/concurso/praia-grande-sp-vendas/obj-anabelle.jpg" src="/apresentacao/black-nao-alunos/videos/anabelle.mp4" aria-label="Depoimento de Anabelle"></video></div>
+          <figcaption><em>1º lugar no TRF 6 e na PMMG</em><b>Anabelle</b>2 meses de estudo focado e 1 erro em Português.</figcaption>
+        </figure>
+        <figure class="ob-vid">
+          <div class="ob-frame"><span class="ob-badge">menos de 4 meses</span><video controls preload="none" playsinline poster="/lp/concurso/praia-grande-sp-vendas/obj-leonardo.jpg" src="/apresentacao/black-nao-alunos/videos/leonardo.mp4" aria-label="Depoimento de Leonardo"></video></div>
+          <figcaption><em>1º lugar em Coronel Murta-MG</em><b>Leonardo</b>Aprovado em menos de 4 meses com os PDFs, o cronograma e o suporte.</figcaption>
+        </figure>
+        <figure class="ob-vid">
+          <div class="ob-frame"><span class="ob-badge">5 meses</span><video controls preload="none" playsinline poster="/lp/concurso/praia-grande-sp-vendas/obj-barbara.jpg" src="/apresentacao/black-nao-alunos/videos/barbara.mp4" aria-label="Depoimento de Bárbara"></video></div>
+          <figcaption><em>1º lugar na EBSERH</em><b>Bárbara</b>1º lugar em Endodontia com 5 meses de estudo.<q>O cronograma me ajudou.</q></figcaption>
+        </figure>
+    </div>
+    <p class="ob-close rv">Até a prova de Praia Grande você tem <b><span data-semanas>—</span> semanas</b>. A Yasmim passou com 4.</p>
+    <div class="cta-row rv"><a href="#oferta" class="btn btn-bronze btn-lg">Começar agora <span class="arrow">→</span></a></div>
+  </div>
+</section>
+<!-- OBJECOES:FIM -->
 
 <!-- ================= APROVADOS ================= -->
 <section class="sec sec-dark sec-prof" id="aprovados">
