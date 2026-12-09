@@ -34,6 +34,8 @@ fbq('track', 'PageView');
 <style>
 /* Extrema-MG: brasão, prova sem cartão-resposta */
 .n-val.n-sm { font-size: clamp(26px, 3.2vw, 38px); }
+/* R$ 13.241,59 é mais largo que o valor do modelo: no celular cabe numa linha só */
+@media (max-width: 560px) { .num-card.big .n-val { font-size: 7.4vw; white-space: nowrap; } }
 @media (max-width: 560px) { .hero .h1 { font-size: 4.7vw; } }
 .pv.pv-solo { grid-template-columns: 1fr; }
 .pv.pv-solo .pv-facts { grid-template-columns: repeat(2, 1fr); }
