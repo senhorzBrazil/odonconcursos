@@ -89,6 +89,8 @@ fbq('track', 'ViewContent', { content_name: 'Concurseiro PRO 2027' });
 @media (max-width: 760px) { .shots { grid-template-columns: 1fr; gap: 14px; } }
 .hp-from { font-weight: 700; color: #ff9cc0; }
 .hero .pcpe-id b { line-height: 1.05; }
+/* foto inteira da Manu no desktop: a imagem ocupa a altura toda do hero, sem cortar a cabeça */
+@media (min-width: 861px) { .hero-bg, .hero-bg { background-position: right bottom !important; background-size: auto 100% !important; } }
 </style>
 </head>
 
@@ -114,11 +116,6 @@ fbq('track', 'ViewContent', { content_name: 'Concurseiro PRO 2027' });
     <div class="hero-inner">
       <div class="brand-row">
         <a href="#" class="hero-logo"><img src="/lp/concurso/concurseiro-pro-2027/logo.png" alt="OdonConcursos"></a>
-        <span class="br-div" aria-hidden="true"></span>
-        <div class="pcpe-id">
-          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="11" fill="none" stroke="#ee2a7b" stroke-width="2"/><rect x="11" y="13" width="22" height="20" rx="2.5" fill="none" stroke="#ee2a7b" stroke-width="2.4"/><path d="M11 19h22M17 10v5M27 10v5M16 26l3.500 3.500L28 22" fill="none" stroke="#ee2a7b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><span>Concursos de Odontologia</span><b>Concurseiro<br>PRO</b></div>
-        </div>
       </div>
 
       <h1 class="display h1"><span class="h1-l">Não espere o edital.</span><span class="hl h1-l">Comece pela base.</span></h1>
