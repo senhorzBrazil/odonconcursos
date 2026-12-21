@@ -1003,16 +1003,23 @@
   <script>
     (function () {
       var pad = function (n) { return String(n).padStart(2, '0'); };
-      var DAY = 86400000;
-      var PROVA = new Date('2027-02-21T08:00:00-03:00').getTime();
+            var PROVA = new Date('2027-02-21T08:00:00-03:00').getTime();
       var INICIO_ACESSO = new Date('2026-12-21T00:00:00-03:00').getTime();
       var set = function (k, v) { document.querySelectorAll('[data-cd="' + k + '"]').forEach(function (el) { el.textContent = v; }); };
 
-      // dias de calendário até a prova (horário de Brasília)
-      function diasCal() {
-        var hoje = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
-        hoje.setHours(0, 0, 0, 0);
-        return Math.max(0, Math.round((new Date(2027, 1, 21) - hoje) / DAY));
+      // Headline e textos com os dias que faltam: mesmo número do contador do topo,
+      // atualizado a cada segundo (muda sozinho quando vira o dia, sem recarregar).
+      var ultimoDia = null;
+      function atualizaDias(d, acabou) {
+        if (d === ultimoDia) return;
+        ultimoDia = d;
+        var diasTxt = d === 1 ? '1 dia' : d + ' dias';
+        set('dias-txt', !acabou && d > 0 ? diasTxt : 'só hoje');
+        document.querySelectorAll('[data-cd="hl"]').forEach(function (el) {
+          el.innerHTML = !acabou && d > 0
+            ? 'O melhor material para quem tem apenas <span class="gold nowrap">' + diasTxt + '</span> para virar 2º Tenente Dentista da PM PE.'
+            : 'O melhor material para a <span class="gold">reta final</span> da PM PE.';
+        });
       }
 
       function tick() {
@@ -1022,6 +1029,7 @@
         var v = { d: d, h: pad(h), m: pad(m), s: pad(s) };
         for (var k in v) document.querySelectorAll('[data-pv="' + k + '"]').forEach(function (el) { el.textContent = v[k]; });
         set('d', pad(d)); set('h', pad(h)); set('m', pad(m)); set('s', pad(s));
+        atualizaDias(d, diff === 0);
         if (diff === 0) {
           set('short', 'hoje');
           document.querySelectorAll('[data-cd="title"]').forEach(function (el) { el.textContent = 'É dia de prova. Boa prova!'; });
@@ -1031,16 +1039,6 @@
         return true;
       }
       if (tick()) { var iv = setInterval(function () { if (!tick()) clearInterval(iv); }, 1000); }
-
-      // Headline e textos com os dias que faltam (sem número fixo no HTML)
-      var dias = diasCal();
-      var diasTxt = dias === 1 ? '1 dia' : dias + ' dias';
-      set('dias-txt', dias > 0 ? diasTxt : 'só hoje');
-      document.querySelectorAll('[data-cd="hl"]').forEach(function (el) {
-        el.innerHTML = dias > 0
-          ? 'O melhor material para quem tem apenas <span class="gold nowrap">' + diasTxt + '</span> para virar 2º Tenente Dentista da PM PE.'
-          : 'O melhor material para a <span class="gold">reta final</span> da PM PE.';
-      });
 
       var now = Date.now();
       var resta = Math.min(1, Math.max(0, (PROVA - now) / (PROVA - INICIO_ACESSO)));
