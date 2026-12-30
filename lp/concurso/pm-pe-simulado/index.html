@@ -251,7 +251,7 @@
     .cta-micro .check-square { color: var(--lime); display: inline-flex; }
     .cta-micro svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* ─── COUNTDOWN (simulado 03/10 14h → 04/10 23h59) ─── */
+    /* ─── COUNTDOWN (simulado 09/01 14h → 10/01 23h59) ─── */
     .cta-timer { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 2px; }
     .cta-timer-label { font-size: 13px; font-weight: 700; color: #f472b6; line-height: 1.45; max-width: 460px; }
     .cta-timer-clock { display: inline-flex; gap: 8px; }
@@ -459,36 +459,6 @@
   </style>
 </head>
 <body>
-<!-- BLACK NOVEMBER PM PE (até 30/11 23h59) -->
-<style>
-  #bn-pmpe{position:relative;z-index:9999;background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,sans-serif;text-align:center;padding:10px 14px;border-bottom:2px solid #e91e8c;line-height:1.35}
-  #bn-pmpe .bn-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;max-width:1100px;margin:0 auto;font-size:14px}
-  #bn-pmpe .bn-tag{background:#e91e8c;color:#fff;font-weight:800;letter-spacing:.12em;font-size:11px;padding:4px 10px;border-radius:99px;text-transform:uppercase}
-  #bn-pmpe s{color:#9a9a9a}
-  #bn-pmpe b{color:#fff;font-weight:800}
-  #bn-pmpe .bn-price{color:#ff5fb1;font-weight:800;font-size:16px}
-  #bn-pmpe .bn-cd{font-variant-numeric:tabular-nums;font-weight:700;color:#ff5fb1}
-  #bn-pmpe .bn-cta{color:#fff;font-weight:800;text-decoration:underline;cursor:pointer;background:none;border:0;font:inherit;padding:0}
-  @media (max-width:600px){#bn-pmpe .bn-in{font-size:12.5px}#bn-pmpe .bn-price{font-size:14px}}
-</style>
-<div id="bn-pmpe" role="region" aria-label="Black November">
-  <div class="bn-in">
-    <span class="bn-tag">Black November</span>
-    <span>Condição especial no <b>preparatório PM PE</b></span>
-    <span>até <b>30/11 às 23h59</b> · acaba em <span class="bn-cd" data-bn="cd">--</span></span>
-    
-  </div>
-</div>
-<script>
-(function(){var FIM=new Date('2026-11-30T23:59:59-03:00').getTime(),p=function(n){return String(n).padStart(2,'0')};
-function t(){var d=Math.max(0,FIM-Date.now()),s=Math.floor(d/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60;
-var txt=d===0?'encerrada':(D>0?D+'d ':'')+p(H)+':'+p(M)+':'+p(S);
-document.querySelectorAll('[data-bn="cd"]').forEach(function(e){e.textContent=txt});
-if(d===0){var b=document.getElementById('bn-pmpe');if(b)b.style.display='none';return false}return true}
-if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})();
-</script>
-
-
   <!-- BG ORB -->
   <div class="bg-orb orb-1"></div>
 
@@ -517,7 +487,7 @@ if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})();
         </h1>
 
         <p class="hero-desc fade-in delay-3">
-          Responda no seu tempo, de onde estiver, e dispute o <strong>ranking</strong> com dentistas de todo o Brasil e descubra sua posição real na corrida pelas <strong>10 vagas de Oficial Dentista</strong>. Edital publicado, banca <strong>Instituto AOCP</strong> e questões no estilo dela. Teste seu nível antes da prova.
+          Abre <strong>sábado, 9 de janeiro, às 14h</strong> e você responde até <strong>domingo, 10, às 23h59</strong>. Dispute o <strong>ranking</strong> com dentistas de todo o Brasil e descubra sua posição real na corrida pelas <strong>10 vagas de Oficial Dentista</strong>. Edital publicado, banca <strong>Instituto AOCP</strong> e questões no estilo dela. Teste seu nível antes da prova.
         </p>
 
         <div class="hero-ctas fade-in delay-4">
@@ -530,7 +500,7 @@ if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})();
         <div class="cta-micro fade-in delay-4">
           <span><span class="check-square"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></span>100% gratuito</span>
           <span><span class="check-square"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></span>Com ranking nacional</span>
-          <span><span class="check-square"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></span>Online, no seu tempo</span>
+          <span><span class="check-square"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></span>9 e 10 de janeiro</span>
         </div>
       </div>
 
@@ -548,7 +518,7 @@ if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})();
       </button>
       <div class="modal-body">
         <h3 id="modalTitle">Entrar no simulado com ranking</h3>
-        <p class="modal-text">Preencha seus dados e garanta sua vaga no simulado da PM PE para Oficial Dentista. Você recebe o acesso no grupo do WhatsApp, com ranking nacional.</p>
+        <p class="modal-text">Preencha seus dados e garanta sua vaga no simulado da PM PE para Oficial Dentista. Ele abre sábado, 9 de janeiro, às 14h, e fica no ar até domingo, 10, às 23h59. Você recebe o acesso no grupo do WhatsApp.</p>
 
         <form id="signupForm">
           <div class="form-row">
@@ -632,7 +602,8 @@ if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})();
       btn.disabled = true;
 
       const countryCode = document.getElementById('su-country').value;
-      const phoneDigits = document.getElementById('su-phone').value.replace(/\D/g, '');
+      let phoneDigits = document.getElementById('su-phone').value.replace(/\D/g, '');
+      if (countryCode === '55' && phoneDigits.length > 11 && phoneDigits.startsWith('55')) phoneDigits = phoneDigits.slice(2);
 
       const now = new Date();
       const nome = document.getElementById('su-name').value;
@@ -643,7 +614,7 @@ if(t()){var iv=setInterval(function(){if(!t())clearInterval(iv)},1000)}})();
         nome: nome,
         email: document.getElementById('su-email').value,
         telefone: '+' + countryCode + phoneDigits,
-        evento: 'Simulado com ranking · Oficial Dentista PM PE',
+        evento: 'Simulado com ranking · Oficial Dentista PM PE (09 e 10/01/2027)',
         origem: 'LP simulado ranking PM PE dentista',
         data_contato: now.toISOString(),
         data_contato_br: now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR'),
